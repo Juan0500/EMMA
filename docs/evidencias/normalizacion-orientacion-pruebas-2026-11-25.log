@@ -1,0 +1,1598 @@
+
+> backend@1.0.0 test
+> node --test --test-concurrency=1 tests/*.test.cjs ../tests/*.test.cjs ../tests/*.test.mjs
+
+TAP version 13
+# (node:30152) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: supermercado completamente por chat: lista, cambio, productos, recogidos, finanzas, confirmación
+ok 1 - supermercado completamente por chat: lista, cambio, productos, recogidos, finanzas, confirmación
+  ---
+  duration_ms: 190.3262
+  type: 'test'
+  ...
+# Subtest: crear y editar registros del Studio por chat con confirmación
+ok 2 - crear y editar registros del Studio por chat con confirmación
+  ---
+  duration_ms: 81.1137
+  type: 'test'
+  ...
+# Subtest: editar tarea desde conversación conserva la fecha y exige confirmar
+ok 3 - editar tarea desde conversación conserva la fecha y exige confirmar
+  ---
+  duration_ms: 79.1483
+  type: 'test'
+  ...
+# Subtest: alta sin producto no inventa un registro ni reemplaza base existente
+ok 4 - alta sin producto no inventa un registro ni reemplaza base existente
+  ---
+  duration_ms: 89.8504
+  type: 'test'
+  ...
+# Subtest: frase aprendida para supermercado se resuelve a una acción local conocida
+ok 5 - frase aprendida para supermercado se resuelve a una acción local conocida
+  ---
+  duration_ms: 92.7838
+  type: 'test'
+  ...
+# Subtest: Qwen ambiguo no cambia SQLite sin confirmación explícita
+ok 6 - Qwen ambiguo no cambia SQLite sin confirmación explícita
+  ---
+  duration_ms: 83.518
+  type: 'test'
+  ...
+# Subtest: guía general con ejemplos completos y sin datos personales
+ok 7 - guía general con ejemplos completos y sin datos personales
+  ---
+  duration_ms: 3.2234
+  type: 'test'
+  ...
+# Subtest: guía de tema acota las habilidades
+ok 8 - guía de tema acota las habilidades
+  ---
+  duration_ms: 0.7412
+  type: 'test'
+  ...
+# Subtest: no secuestra comandos reales ni listados de pendientes
+ok 9 - no secuestra comandos reales ni listados de pendientes
+  ---
+  duration_ms: 1.166
+  type: 'test'
+  ...
+# Subtest: separa conversación normal de posibles escrituras
+ok 10 - separa conversación normal de posibles escrituras
+  ---
+  duration_ms: 1.9479
+  type: 'test'
+  ...
+# Subtest: rescata JSON con envoltorio sin ejecutar nada
+ok 11 - rescata JSON con envoltorio sin ejecutar nada
+  ---
+  duration_ms: 1.746
+  type: 'test'
+  ...
+# Subtest: conversa con respuestas libres sin formato JSON
+ok 12 - conversa con respuestas libres sin formato JSON
+  ---
+  duration_ms: 1.0528
+  type: 'test'
+  ...
+# Subtest: diagnóstico específico del modelo apagado
+ok 13 - diagnóstico específico del modelo apagado
+  ---
+  duration_ms: 0.4847
+  type: 'test'
+  ...
+# Subtest: diez pasos esenciales y continuación sin repetir ni perder etapas
+ok 14 - diez pasos esenciales y continuación sin repetir ni perder etapas
+  ---
+  duration_ms: 1.8654
+  type: 'test'
+  ...
+# Subtest: las sugerencias toleran mayúsculas, tildes, signos y errores pequeños
+ok 15 - las sugerencias toleran mayúsculas, tildes, signos y errores pequeños
+  ---
+  duration_ms: 4.3803
+  type: 'test'
+  ...
+# Subtest: no se corrigen números, negaciones ni acciones ambiguas por aproximación
+ok 16 - no se corrigen números, negaciones ni acciones ambiguas por aproximación
+  ---
+  duration_ms: 0.9621
+  type: 'test'
+  ...
+# Subtest: decisiones negativas, errores y correcciones no se convierten en confirmaciones
+ok 17 - decisiones negativas, errores y correcciones no se convierten en confirmaciones
+  ---
+  duration_ms: 3.0937
+  type: 'test'
+  ...
+# Subtest: los comandos de ayuda toleran errores sin capturar pedidos de negocio
+ok 18 - los comandos de ayuda toleran errores sin capturar pedidos de negocio
+  ---
+  duration_ms: 6.197
+  type: 'test'
+  ...
+# Subtest: la guía escrita cubre el catálogo y separa las confirmaciones
+ok 19 - la guía escrita cubre el catálogo y separa las confirmaciones
+  ---
+  duration_ms: 5.2755
+  type: 'test'
+  ...
+# Subtest: el panel grande y el zorro reservan espacio; el pequeño puede flotar
+ok 20 - el panel grande y el zorro reservan espacio; el pequeño puede flotar
+  ---
+  duration_ms: 0.5477
+  type: 'test'
+  ...
+# Subtest: recorrido lineal completo: operaciones reales y modelo simulado, sin saltos por errores
+ok 21 - recorrido lineal completo: operaciones reales y modelo simulado, sin saltos por errores
+  ---
+  duration_ms: 2764.9943
+  type: 'test'
+  ...
+# Subtest: normalización conserva valores y crea una clave separada para la intención
+ok 22 - normalización conserva valores y crea una clave separada para la intención
+  ---
+  duration_ms: 6.3636
+  type: 'test'
+  ...
+# Subtest: normalización idempotente y negaciones preservadas
+ok 23 - normalización idempotente y negaciones preservadas
+  ---
+  duration_ms: 3.1119
+  type: 'test'
+  ...
+# Subtest: la guía se omite pero los formularios se conservan en la conversación
+ok 24 - la guía se omite pero los formularios se conservan en la conversación
+  ---
+  duration_ms: 7.641
+  type: 'test'
+  ...
+# Subtest: los mensajes operativos se conservan y los selectores pueden presentarse en el chat
+ok 25 - los mensajes operativos se conservan y los selectores pueden presentarse en el chat
+  ---
+  duration_ms: 0.3991
+  type: 'test'
+  ...
+# Subtest: el tour comienza exclusivamente desde el chat y cubre todas las categorias
+ok 26 - el tour comienza exclusivamente desde el chat y cubre todas las categorias
+  ---
+  duration_ms: 2.6573
+  type: 'test'
+  ...
+# Subtest: navegacion por chat: numero, siguiente, anterior y tema
+ok 27 - navegacion por chat: numero, siguiente, anterior y tema
+  ---
+  duration_ms: 1.2809
+  type: 'test'
+  ...
+# Subtest: la guia no secuestra consultas reales ni acciones
+ok 28 - la guia no secuestra consultas reales ni acciones
+  ---
+  duration_ms: 2.7209
+  type: 'test'
+  ...
+# Subtest: las habilidades incluyen instrucciones y ejemplos sin pedir datos privados
+ok 29 - las habilidades incluyen instrucciones y ejemplos sin pedir datos privados
+  ---
+  duration_ms: 0.8074
+  type: 'test'
+  ...
+# (node:28492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: crear, editar, recoger, cambio, total BRL y UYU; historial previo intacto
+ok 30 - crear, editar, recoger, cambio, total BRL y UYU; historial previo intacto
+  ---
+  duration_ms: 122.5504
+  type: 'test'
+  ...
+# Subtest: cierre atómico idempotente; solo recogidos, cargo único en finanzas
+ok 31 - cierre atómico idempotente; solo recogidos, cargo único en finanzas
+  ---
+  duration_ms: 112.7146
+  type: 'test'
+  ...
+# Subtest: no cerrar sin recogidos, sin cambio o con recogidos sin importe; validaciones y archivo
+ok 32 - no cerrar sin recogidos, sin cambio o con recogidos sin importe; validaciones y archivo
+  ---
+  duration_ms: 91.0363
+  type: 'test'
+  ...
+# Subtest: tour y menú comparten todas las acciones y comienzan por crear
+ok 33 - tour y menú comparten todas las acciones y comienzan por crear
+  ---
+  duration_ms: 2.95
+  type: 'test'
+  ...
+# Subtest: ayuda abre el recorrido sin secuestrar acciones
+ok 34 - ayuda abre el recorrido sin secuestrar acciones
+  ---
+  duration_ms: 4.44
+  type: 'test'
+  ...
+# Subtest: consulta documental usa query y devuelve fuentes sin exponer la clave
+ok 35 - consulta documental usa query y devuelve fuentes sin exponer la clave
+  ---
+  duration_ms: 2.377
+  type: 'test'
+  ...
+# Subtest: configuración ausente y conexión fallida dan instrucciones útiles
+ok 36 - configuración ausente y conexión fallida dan instrucciones útiles
+  ---
+  duration_ms: 1.2413
+  type: 'test'
+  ...
+# Subtest: rechaza destinos remotos y credenciales inválidas
+ok 37 - rechaza destinos remotos y credenciales inválidas
+  ---
+  duration_ms: 0.5166
+  type: 'test'
+  ...
+# EMMA API: http://localhost:3002
+# (node:23232) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: API: gasto incompleto pide descripción sin adoptar la comida inventada por el LLM
+ok 38 - API: gasto incompleto pide descripción sin adoptar la comida inventada por el LLM
+  ---
+  duration_ms: 61.8714
+  type: 'test'
+  ...
+# Subtest: API: corrección vía botón no guarda hasta confirmar
+ok 39 - API: corrección vía botón no guarda hasta confirmar
+  ---
+  duration_ms: 18.1894
+  type: 'test'
+  ...
+# Subtest: API: tareas siguen operando y saldo no cambia por tareas
+ok 40 - API: tareas siguen operando y saldo no cambia por tareas
+  ---
+  duration_ms: 51.2954
+  type: 'test'
+  ...
+# Subtest: API: permite corregir y cancelar una tarea sin guardar
+ok 41 - API: permite corregir y cancelar una tarea sin guardar
+  ---
+  duration_ms: 18.7001
+  type: 'test'
+  ...
+# Subtest: API: confirmar una tarea corregida solo una vez
+ok 42 - API: confirmar una tarea corregida solo una vez
+  ---
+  duration_ms: 16.9068
+  type: 'test'
+  ...
+# (node:14848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: abre enseñanza en el chat sin escribir en base de datos
+ok 43 - abre enseñanza en el chat sin escribir en base de datos
+  ---
+  duration_ms: 3.3519
+  type: 'test'
+  ...
+# Subtest: horario en lenguaje natural requiere confirmación visual
+ok 44 - horario en lenguaje natural requiere confirmación visual
+  ---
+  duration_ms: 4.5972
+  type: 'test'
+  ...
+# Subtest: no abre formulario cuando hay una operación pendiente
+ok 45 - no abre formulario cuando hay una operación pendiente
+  ---
+  duration_ms: 0.5717
+  type: 'test'
+  ...
+# Subtest: valida bloques para evitar asignar tiempo libre sobre trabajo
+ok 46 - valida bloques para evitar asignar tiempo libre sobre trabajo
+  ---
+  duration_ms: 21.0214
+  type: 'test'
+  ...
+# Subtest: prioridades verifican tipos y no se ejecutan solas
+ok 47 - prioridades verifican tipos y no se ejecutan solas
+  ---
+  duration_ms: 0.4735
+  type: 'test'
+  ...
+# Subtest: planificacion prioriza la agenda validada y las prioridades sin mezclar texto antiguo
+ok 48 - planificacion prioriza la agenda validada y las prioridades sin mezclar texto antiguo
+  ---
+  duration_ms: 1.5419
+  type: 'test'
+  ...
+# Subtest: si no hay disponibilidad no inventa horas
+ok 49 - si no hay disponibilidad no inventa horas
+  ---
+  duration_ms: 0.3708
+  type: 'test'
+  ...
+# Subtest: catálogo interpreta datos propios sin reemplazar descripciones ni importes
+ok 50 - catálogo interpreta datos propios sin reemplazar descripciones ni importes
+  ---
+  duration_ms: 14.0997
+  type: 'test'
+  ...
+# Subtest: Corrige etiquetas con errores mínimos, sin modificar los conceptos personales
+ok 51 - Corrige etiquetas con errores mínimos, sin modificar los conceptos personales
+  ---
+  duration_ms: 3.6811
+  type: 'test'
+  ...
+# Subtest: Un mensaje sin sentido en modo editar conserva toda la operación
+ok 52 - Un mensaje sin sentido en modo editar conserva toda la operación
+  ---
+  duration_ms: 14.4425
+  type: 'test'
+  ...
+# Subtest: Error en etiqueta descripción se entiende y preserva monto y categoría
+ok 53 - Error en etiqueta descripción se entiende y preserva monto y categoría
+  ---
+  duration_ms: 5.9666
+  type: 'test'
+  ...
+# Subtest: La respuesta 'no' en edición financiera pide aclaración, no descarta
+ok 54 - La respuesta 'no' en edición financiera pide aclaración, no descarta
+  ---
+  duration_ms: 1.3599
+  type: 'test'
+  ...
+# Subtest: Respuesta corta de categoría completa lo faltante y no sustituye descripción
+ok 55 - Respuesta corta de categoría completa lo faltante y no sustituye descripción
+  ---
+  duration_ms: 3.2831
+  type: 'test'
+  ...
+# Subtest: Una palabra desconocida no sobrescribe descripción de un gasto completo
+ok 56 - Una palabra desconocida no sobrescribe descripción de un gasto completo
+  ---
+  duration_ms: 1.4997
+  type: 'test'
+  ...
+# Subtest: Edición existente: un 'no' ambiguo mantiene borrador
+ok 57 - Edición existente: un 'no' ambiguo mantiene borrador
+  ---
+  duration_ms: 39.1063
+  type: 'test'
+  ...
+# Subtest: demostración real: todas las acciones abren formularios, CRUD, cierre e aislamiento
+ok 58 - demostración real: todas las acciones abren formularios, CRUD, cierre e aislamiento
+  ---
+  duration_ms: 4363.2319
+  type: 'test'
+  ...
+# Subtest: limpieza recuperable tras reiniciar: solo elimina la carpeta temporal del token
+ok 59 - limpieza recuperable tras reiniciar: solo elimina la carpeta temporal del token
+  ---
+  duration_ms: 172.7915
+  type: 'test'
+  ...
+# Subtest: el tour inicia desde node --watch, igual que el iniciador de EMMA
+ok 60 - el tour inicia desde node --watch, igual que el iniciador de EMMA
+  ---
+  duration_ms: 2329.6792
+  type: 'test'
+  ...
+# Subtest: los mensajes internos o puertos inválidos no se confunden con el inicio
+ok 61 - los mensajes internos o puertos inválidos no se confunden con el inicio
+  ---
+  duration_ms: 4.3294
+  type: 'test'
+  ...
+# Subtest: la lista muestra títulos originales y tolera metadatos inválidos
+ok 62 - la lista muestra títulos originales y tolera metadatos inválidos
+  ---
+  duration_ms: 6.2103
+  type: 'test'
+  ...
+# Subtest: la carga envía multipart al espacio configurado
+ok 63 - la carga envía multipart al espacio configurado
+  ---
+  duration_ms: 57.1271
+  type: 'test'
+  ...
+# Subtest: rechaza ejecutables, rutas y archivos vacíos antes de transmitirlos
+ok 64 - rechaza ejecutables, rutas y archivos vacíos antes de transmitirlos
+  ---
+  duration_ms: 2.648
+  type: 'test'
+  ...
+# Subtest: huellas reproducibles con un mismo WAV
+ok 65 - huellas reproducibles con un mismo WAV
+  ---
+  duration_ms: 80.031
+  type: 'test'
+  ...
+# Subtest: no se empareja audio de distinta frecuencia
+ok 66 - no se empareja audio de distinta frecuencia
+  ---
+  duration_ms: 35.9246
+  type: 'test'
+  ...
+# Subtest: no se empareja audio de distinta duración
+ok 67 - no se empareja audio de distinta duración
+  ---
+  duration_ms: 12.1589
+  type: 'test'
+  ...
+# Subtest: no se memorizan operaciones ni cifras
+ok 68 - no se memorizan operaciones ni cifras
+  ---
+  duration_ms: 3.5125
+  type: 'test'
+  ...
+# Subtest: la memoria requiere comando explícito
+ok 69 - la memoria requiere comando explícito
+  ---
+  duration_ms: 1.4605
+  type: 'test'
+  ...
+# Subtest: salida vacía o errónea se rechaza
+ok 70 - salida vacía o errónea se rechaza
+  ---
+  duration_ms: 0.358
+  type: 'test'
+  ...
+# Subtest: ninguna accion destructiva sugerida por Qwen sin orden explicita
+ok 71 - ninguna accion destructiva sugerida por Qwen sin orden explicita
+  ---
+  duration_ms: 1.1533
+  type: 'test'
+  ...
+# Subtest: indicador no ejecuta acciones ni requiere instancia SQLite
+ok 72 - indicador no ejecuta acciones ni requiere instancia SQLite
+  ---
+  duration_ms: 7.4116
+  type: 'test'
+  ...
+# Subtest: completar directo requiere afirmacion
+ok 73 - completar directo requiere afirmacion
+  ---
+  duration_ms: 0.3007
+  type: 'test'
+  ...
+# Subtest: sinonimos permiten otros numeros solo por patron numerico
+ok 74 - sinonimos permiten otros numeros solo por patron numerico
+  ---
+  duration_ms: 0.3935
+  type: 'test'
+  ...
+# Subtest: memoria audio solo propone consultas seguras
+ok 75 - memoria audio solo propone consultas seguras
+  ---
+  duration_ms: 1.2702
+  type: 'test'
+  ...
+# Subtest: aprende solo después de confirmación y conserva el número variable
+ok 76 - aprende solo después de confirmación y conserva el número variable
+  ---
+  duration_ms: 4.202
+  type: 'test'
+  ...
+# Subtest: acepta ensenanza explicita en español uruguayo
+ok 77 - acepta ensenanza explicita en español uruguayo
+  ---
+  duration_ms: 4.7632
+  type: 'test'
+  ...
+# Subtest: no aprende sin confirmación
+ok 78 - no aprende sin confirmación
+  ---
+  duration_ms: 1.3327
+  type: 'test'
+  ...
+# Subtest: aprende y reconoce id variable pero nunca guarda tarea
+ok 79 - aprende y reconoce id variable pero nunca guarda tarea
+  ---
+  duration_ms: 0.8999
+  type: 'test'
+  ...
+# Subtest: bloquea negaciones, hipotéticos, dobles operaciones y conflicto con otros textos
+ok 80 - bloquea negaciones, hipotéticos, dobles operaciones y conflicto con otros textos
+  ---
+  duration_ms: 0.3965
+  type: 'test'
+  ...
+# Subtest: persiste en SQLite y aparece en vista previa
+ok 81 - persiste en SQLite y aparece en vista previa
+  ---
+  duration_ms: 0.7039
+  type: 'test'
+  ...
+# Subtest: confirmar texto y caducar no causa escrituras inesperadas
+ok 82 - confirmar texto y caducar no causa escrituras inesperadas
+  ---
+  duration_ms: 0.3128
+  type: 'test'
+  ...
+# Subtest: frases desconocidas se aprenden solo tras éxito y autorización
+ok 83 - frases desconocidas se aprenden solo tras éxito y autorización
+  ---
+  duration_ms: 42.5857
+  type: 'test'
+  ...
+# Subtest: cancelar no aprende y olvido requiere confirmación
+ok 84 - cancelar no aprende y olvido requiere confirmación
+  ---
+  duration_ms: 32.2529
+  type: 'test'
+  ...
+# Subtest: no aprende operaciones ambiguas ni números discordantes
+ok 85 - no aprende operaciones ambiguas ni números discordantes
+  ---
+  duration_ms: 13.5066
+  type: 'test'
+  ...
+# Subtest: aprende consulta no destructiva después de aclaración
+ok 86 - aprende consulta no destructiva después de aclaración
+  ---
+  duration_ms: 22.8239
+  type: 'test'
+  ...
+# Subtest: huellas v2 se comparan, controles siguen desactivados de inicio
+ok 87 - huellas v2 se comparan, controles siguen desactivados de inicio
+  ---
+  duration_ms: 113.2605
+  type: 'test'
+  ...
+# Subtest: no asume ninguna habilidad ante solicitud ambigua
+ok 88 - no asume ninguna habilidad ante solicitud ambigua
+  ---
+  duration_ms: 19.5677
+  type: 'test'
+  ...
+# Subtest: elige habilidad y solicita datos faltantes
+ok 89 - elige habilidad y solicita datos faltantes
+  ---
+  duration_ms: 8.0746
+  type: 'test'
+  ...
+# Subtest: solo aprende tras confirmación y consentimiento
+ok 90 - solo aprende tras confirmación y consentimiento
+  ---
+  duration_ms: 17.5077
+  type: 'test'
+  ...
+# Subtest: cancelación nunca guarda alias
+ok 91 - cancelación nunca guarda alias
+  ---
+  duration_ms: 8.5824
+  type: 'test'
+  ...
+# Subtest: negaciones no se convierten en comandos
+ok 92 - negaciones no se convierten en comandos
+  ---
+  duration_ms: 0.2717
+  type: 'test'
+  ...
+# Subtest: frases genéricas no se interceptan como órdenes
+ok 93 - frases genéricas no se interceptan como órdenes
+  ---
+  duration_ms: 8.637
+  type: 'test'
+  ...
+# Subtest: asociación de gasto reutiliza solo la habilidad, no el importe anterior
+ok 94 - asociación de gasto reutiliza solo la habilidad, no el importe anterior
+  ---
+  duration_ms: 14.5114
+  type: 'test'
+  ...
+# Subtest: la habilidad crear tarea aprende la frase elegida, nunca los datos completados
+ok 95 - la habilidad crear tarea aprende la frase elegida, nunca los datos completados
+  ---
+  duration_ms: 32.6477
+  type: 'test'
+  ...
+# Subtest: una expresión válida se puede aprender con un dato distinto después
+ok 96 - una expresión válida se puede aprender con un dato distinto después
+  ---
+  duration_ms: 13.8279
+  type: 'test'
+  ...
+# Subtest: sin confirmar la operación no ofrece ni aprende
+ok 97 - sin confirmar la operación no ofrece ni aprende
+  ---
+  duration_ms: 11.6047
+  type: 'test'
+  ...
+# Subtest: neva task abre la aclaración local sin depender de Qwen
+ok 98 - neva task abre la aclaración local sin depender de Qwen
+  ---
+  duration_ms: 9.5006
+  type: 'test'
+  ...
+# Subtest: la frase rechazada conserva oferta y permite corregirla
+ok 99 - la frase rechazada conserva oferta y permite corregirla
+  ---
+  duration_ms: 13.4047
+  type: 'test'
+  ...
+# Subtest: cancelar no guarda expresiones
+ok 100 - cancelar no guarda expresiones
+  ---
+  duration_ms: 10.7391
+  type: 'test'
+  ...
+# Subtest: completar tarea reutiliza el número variable sin guardar el dato anterior
+ok 101 - completar tarea reutiliza el número variable sin guardar el dato anterior
+  ---
+  duration_ms: 13.45
+  type: 'test'
+  ...
+# Subtest: el zorro permite arrastre y conserva su posición
+ok 102 - el zorro permite arrastre y conserva su posición
+  ---
+  duration_ms: 2.9881
+  type: 'test'
+  ...
+# Subtest: la integración conserva la descripción ingresada en la guía
+ok 103 - la integración conserva la descripción ingresada en la guía
+  ---
+  duration_ms: 2.7498
+  type: 'test'
+  ...
+# Qwen TTS: INT8 no responde. Abrí iniciar-emma-int8.cmd y dejá la ventana del motor abierta.
+# Subtest: INT8 envia el texto al servidor local sin tocar Piper
+ok 104 - INT8 envia el texto al servidor local sin tocar Piper
+  ---
+  duration_ms: 3.1385
+  type: 'test'
+  ...
+# Subtest: estado detecta Qwen encendido y Piper apagado
+ok 105 - estado detecta Qwen encendido y Piper apagado
+  ---
+  duration_ms: 0.875
+  type: 'test'
+  ...
+# Subtest: INT8 ausente devuelve error sin falsificar la voz con Piper
+ok 106 - INT8 ausente devuelve error sin falsificar la voz con Piper
+  ---
+  duration_ms: 1.1546
+  type: 'test'
+  ...
+# Subtest: limite de INT8 evita generacion excesiva
+ok 107 - limite de INT8 evita generacion excesiva
+  ---
+  duration_ms: 1.2663
+  type: 'test'
+  ...
+# Subtest: extrae moneda uruguaya sin usar floats para guardarla
+ok 108 - extrae moneda uruguaya sin usar floats para guardarla
+  ---
+  duration_ms: 1.9126
+  type: 'test'
+  ...
+# Subtest: no inventa ni descripción ni categoría cuando solo se menciona dinero
+ok 109 - no inventa ni descripción ni categoría cuando solo se menciona dinero
+  ---
+  duration_ms: 10.8127
+  type: 'test'
+  ...
+# Subtest: permite corregir monto y descripción sin reclasificar la categoría implícitamente
+ok 110 - permite corregir monto y descripción sin reclasificar la categoría implícitamente
+  ---
+  duration_ms: 6.1071
+  type: 'test'
+  ...
+# Subtest: cancelar y rechazar confirmación duplicada no alteran SQLite
+ok 111 - cancelar y rechazar confirmación duplicada no alteran SQLite
+  ---
+  duration_ms: 1.0486
+  type: 'test'
+  ...
+# Subtest: saldo inicial configurable requiere confirmación
+ok 112 - saldo inicial configurable requiere confirmación
+  ---
+  duration_ms: 0.3829
+  type: 'test'
+  ...
+# Subtest: saldo inicial sin monto pide dato; no utiliza valor supuesto
+ok 113 - saldo inicial sin monto pide dato; no utiliza valor supuesto
+  ---
+  duration_ms: 0.565
+  type: 'test'
+  ...
+# Subtest: concepto de usuario no se inventa a partir del modelo
+ok 114 - concepto de usuario no se inventa a partir del modelo
+  ---
+  duration_ms: 1.5484
+  type: 'test'
+  ...
+# Subtest: si una corrección contiene dos importes, pide uno solo
+ok 115 - si una corrección contiene dos importes, pide uno solo
+  ---
+  duration_ms: 0.8927
+  type: 'test'
+  ...
+# Subtest: corrige frases naturales 'no era comida, era transporte' sin conservar la primera categoría
+ok 116 - corrige frases naturales 'no era comida, era transporte' sin conservar la primera categoría
+  ---
+  duration_ms: 1.8601
+  type: 'test'
+  ...
+# Subtest: Detecta edición de movimiento existente antes de inferir un gasto nuevo
+ok 117 - Detecta edición de movimiento existente antes de inferir un gasto nuevo
+  ---
+  duration_ms: 3.2848
+  type: 'test'
+  ...
+# Subtest: Movimiento ya guardado: cambia solo tras confirmar y registra una auditoría
+ok 118 - Movimiento ya guardado: cambia solo tras confirmar y registra una auditoría
+  ---
+  duration_ms: 34.6824
+  type: 'test'
+  ...
+# Subtest: Edición cancelada no modifica SQLite
+ok 119 - Edición cancelada no modifica SQLite
+  ---
+  duration_ms: 4.6201
+  type: 'test'
+  ...
+# Subtest: Rechaza cambios al tipo incorrecto o ID inexistente
+ok 120 - Rechaza cambios al tipo incorrecto o ID inexistente
+  ---
+  duration_ms: 0.3099
+  type: 'test'
+  ...
+# Subtest: La descripción y la categoría se pueden corregir antes de confirmar
+ok 121 - La descripción y la categoría se pueden corregir antes de confirmar
+  ---
+  duration_ms: 5.4098
+  type: 'test'
+  ...
+# Subtest: Una tarea sin fecha pide datos antes de permitir Confirmar
+ok 122 - Una tarea sin fecha pide datos antes de permitir Confirmar
+  ---
+  duration_ms: 5.8128
+  type: 'test'
+  ...
+# Subtest: Una tarea sin fecha explícita es válida y requiere confirmación
+ok 123 - Una tarea sin fecha explícita es válida y requiere confirmación
+  ---
+  duration_ms: 1.2911
+  type: 'test'
+  ...
+# Subtest: Una tarea con fecha y hora expresas llega a confirmación; sin inventar fechas
+ok 124 - Una tarea con fecha y hora expresas llega a confirmación; sin inventar fechas
+  ---
+  duration_ms: 0.6622
+  type: 'test'
+  ...
+# Subtest: Completar una tarea existente conserva el mismo flujo de confirmación
+ok 125 - Completar una tarea existente conserva el mismo flujo de confirmación
+  ---
+  duration_ms: 0.7333
+  type: 'test'
+  ...
+# (node:30088) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: catálogo actual de habilidades del proyecto
+ok 126 - catálogo actual de habilidades del proyecto
+  ---
+  duration_ms: 33.6619
+  type: 'test'
+  ...
+# Subtest: no se guarda sin confirmación, y se cancela sin guardar
+ok 127 - no se guarda sin confirmación, y se cancela sin guardar
+  ---
+  duration_ms: 23.3559
+  type: 'test'
+  ...
+# Subtest: confirmación con boton o texto y duplicados
+ok 128 - confirmación con boton o texto y duplicados
+  ---
+  duration_ms: 20.3352
+  type: 'test'
+  ...
+# Subtest: informes día y semana en Montevideo con cambio de fecha
+ok 129 - informes día y semana en Montevideo con cambio de fecha
+  ---
+  duration_ms: 45.5212
+  type: 'test'
+  ...
+# Subtest: marcar implementada y devolver a pendiente solo cambia estado
+ok 130 - marcar implementada y devolver a pendiente solo cambia estado
+  ---
+  duration_ms: 20.3566
+  type: 'test'
+  ...
+# Subtest: no secuestra preguntas generales ni funciones existentes
+ok 131 - no secuestra preguntas generales ni funciones existentes
+  ---
+  duration_ms: 15.8972
+  type: 'test'
+  ...
+# Subtest: cambio de tema descarta propuesta sin bloquear al asistente
+ok 132 - cambio de tema descarta propuesta sin bloquear al asistente
+  ---
+  duration_ms: 17.6556
+  type: 'test'
+  ...
+# Subtest: ocupación y validaciones impiden solicitudes no válidas
+ok 133 - ocupación y validaciones impiden solicitudes no válidas
+  ---
+  duration_ms: 18.2275
+  type: 'test'
+  ...
+# Subtest: solicitudes se recuperan de SQLite tras reiniciar
+ok 134 - solicitudes se recuperan de SQLite tras reiniciar
+  ---
+  duration_ms: 26.474
+  type: 'test'
+  ...
+# Subtest: semana empieza lunes y fechas específicas
+ok 135 - semana empieza lunes y fechas específicas
+  ---
+  duration_ms: 1.9203
+  type: 'test'
+  ...
+# EMMA API: http://localhost:3002
+# (node:9348) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Rutas HTTP: selección, corrección y guardado sin crear gasto nuevo
+ok 136 - Rutas HTTP: selección, corrección y guardado sin crear gasto nuevo
+  ---
+  duration_ms: 55.2414
+  type: 'test'
+  ...
+# Subtest: Rutas HTTP: tarea incompleta pregunta primero día y luego hora
+ok 137 - Rutas HTTP: tarea incompleta pregunta primero día y luego hora
+  ---
+  duration_ms: 46.5532
+  type: 'test'
+  ...
+# (node:17092) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Anotá nueva habilidad no se confunde con un módulo
+ok 138 - Anotá nueva habilidad no se confunde con un módulo
+  ---
+  duration_ms: 63.542
+  type: 'test'
+  ...
+# Subtest: Playlist no se escribe sin confirmar y permite varias
+ok 139 - Playlist no se escribe sin confirmar y permite varias
+  ---
+  duration_ms: 53.0991
+  type: 'test'
+  ...
+# Subtest: Un lugar ofrece varias acciones y se pueden solicitar en un mismo mensaje
+ok 140 - Un lugar ofrece varias acciones y se pueden solicitar en un mismo mensaje
+  ---
+  duration_ms: 57.9936
+  type: 'test'
+  ...
+# Subtest: El diagrama MER crea módulos solo tras confirmar, preserva tareas
+ok 141 - El diagrama MER crea módulos solo tras confirmar, preserva tareas
+  ---
+  duration_ms: 59.4652
+  type: 'test'
+  ...
+# Subtest: Rechaza relaciones a entidad desconocida y no altera SQLite
+ok 142 - Rechaza relaciones a entidad desconocida y no altera SQLite
+  ---
+  duration_ms: 0.7889
+  type: 'test'
+  ...
+# Subtest: Una habilidad futura del tour se confirma antes de persistir
+ok 143 - Una habilidad futura del tour se confirma antes de persistir
+  ---
+  duration_ms: 73.9252
+  type: 'test'
+  ...
+# Subtest: Relaciones del MER validan IDs y evitan archivar padres usados
+ok 144 - Relaciones del MER validan IDs y evitan archivar padres usados
+  ---
+  duration_ms: 65.9374
+  type: 'test'
+  ...
+# Subtest: Se puede asignar una playlist concreta a un lugar, sin reproducir automáticamente
+ok 145 - Se puede asignar una playlist concreta a un lugar, sin reproducir automáticamente
+  ---
+  duration_ms: 56.6067
+  type: 'test'
+  ...
+# (node:27560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: consulta de perfil usa solo hechos estructurados y no depende de Qwen
+ok 146 - consulta de perfil usa solo hechos estructurados y no depende de Qwen
+  ---
+  duration_ms: 2.8813
+  type: 'test'
+  ...
+# Subtest: sin agenda validada pide cargar la rutina y no consulta al modelo
+ok 147 - sin agenda validada pide cargar la rutina y no consulta al modelo
+  ---
+  duration_ms: 0.8654
+  type: 'test'
+  ...
+# Subtest: con agenda usa únicamente espacios libres confirmados
+ok 148 - con agenda usa únicamente espacios libres confirmados
+  ---
+  duration_ms: 1.3675
+  type: 'test'
+  ...
+# Subtest: el resumen local conserva hechos personales sin fórmulas genéricas
+ok 149 - el resumen local conserva hechos personales sin fórmulas genéricas
+  ---
+  duration_ms: 0.3763
+  type: 'test'
+  ...
+# Subtest: sin perfil no se llama a Ollama
+ok 150 - sin perfil no se llama a Ollama
+  ---
+  duration_ms: 1.0298
+  type: 'test'
+  ...
+# Subtest: no se interceptan tareas ni gastos y se conserva la deteccion
+ok 151 - no se interceptan tareas ni gastos y se conserva la deteccion
+  ---
+  duration_ms: 4.5206
+  type: 'test'
+  ...
+# Subtest: filtros y respaldo no inventan horarios o guardados
+ok 152 - filtros y respaldo no inventan horarios o guardados
+  ---
+  duration_ms: 1.4326
+  type: 'test'
+  ...
+# (node:25044) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: consultas a rutina y horarios se detectan, no son vocabulario
+ok 153 - consultas a rutina y horarios se detectan, no son vocabulario
+  ---
+  duration_ms: 3.804
+  type: 'test'
+  ...
+# Subtest: responde con datos reales y vista para tarjetas, sin inventar
+ok 154 - responde con datos reales y vista para tarjetas, sin inventar
+  ---
+  duration_ms: 0.5642
+  type: 'test'
+  ...
+# Subtest: detección específica de planificación, sin interceptar operaciones
+ok 155 - detección específica de planificación, sin interceptar operaciones
+  ---
+  duration_ms: 0.9707
+  type: 'test'
+  ...
+# Subtest: el contexto contiene horarios y ocupación de forma prioritaria
+ok 156 - el contexto contiene horarios y ocupación de forma prioritaria
+  ---
+  duration_ms: 0.8382
+  type: 'test'
+  ...
+# Subtest: la planificación usa agenda validada sin delegar horarios al modelo
+ok 157 - la planificación usa agenda validada sin delegar horarios al modelo
+  ---
+  duration_ms: 1.2487
+  type: 'test'
+  ...
+# Subtest: sin perfil no llama al modelo ni inventa actividades
+ok 158 - sin perfil no llama al modelo ni inventa actividades
+  ---
+  duration_ms: 0.5442
+  type: 'test'
+  ...
+# (node:16024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: perfil opcional: persistencia, cambios y borrado
+ok 159 - perfil opcional: persistencia, cambios y borrado
+  ---
+  duration_ms: 35.5214
+  type: 'test'
+  ...
+# Subtest: perfil rechaza campos no autorizados, objetos, exceso
+ok 160 - perfil rechaza campos no autorizados, objetos, exceso
+  ---
+  duration_ms: 0.8983
+  type: 'test'
+  ...
+# Subtest: clasificador de presentación de habilidades no captura preguntas comunes
+ok 161 - clasificador de presentación de habilidades no captura preguntas comunes
+  ---
+  duration_ms: 1.0589
+  type: 'test'
+  ...
+# Subtest: vista de habilidades incluye catálogo real y filtra pendientes
+ok 162 - vista de habilidades incluye catálogo real y filtra pendientes
+  ---
+  duration_ms: 50.6376
+  type: 'test'
+  ...
+# Subtest: consulta pendientes rápida: ¿Qué tareas tengo pendientes?
+ok 163 - consulta pendientes rápida: ¿Qué tareas tengo pendientes?
+  ---
+  duration_ms: 3.5055
+  type: 'test'
+  ...
+# Subtest: consulta pendientes rápida: Mostrame mis tareas
+ok 164 - consulta pendientes rápida: Mostrame mis tareas
+  ---
+  duration_ms: 0.6183
+  type: 'test'
+  ...
+# Subtest: consulta pendientes rápida: Pasame las tareas pendientes
+ok 165 - consulta pendientes rápida: Pasame las tareas pendientes
+  ---
+  duration_ms: 0.1715
+  type: 'test'
+  ...
+# Subtest: consulta pendientes rápida: Mis tareas
+ok 166 - consulta pendientes rápida: Mis tareas
+  ---
+  duration_ms: 0.1274
+  type: 'test'
+  ...
+# Subtest: consulta pendientes rápida: Lista de pendientes
+ok 167 - consulta pendientes rápida: Lista de pendientes
+  ---
+  duration_ms: 0.2393
+  type: 'test'
+  ...
+# Subtest: consulta pendientes rápida: ¿Cuáles son mis tareas?
+ok 168 - consulta pendientes rápida: ¿Cuáles son mis tareas?
+  ---
+  duration_ms: 0.4709
+  type: 'test'
+  ...
+# Subtest: consulta completadas rápida: Mostrame tareas completadas
+ok 169 - consulta completadas rápida: Mostrame tareas completadas
+  ---
+  duration_ms: 0.3798
+  type: 'test'
+  ...
+# Subtest: consulta completadas rápida: ¿Qué tareas ya terminé?
+ok 170 - consulta completadas rápida: ¿Qué tareas ya terminé?
+  ---
+  duration_ms: 0.131
+  type: 'test'
+  ...
+# Subtest: consulta completadas rápida: Pasame las tareas terminadas
+ok 171 - consulta completadas rápida: Pasame las tareas terminadas
+  ---
+  duration_ms: 0.497
+  type: 'test'
+  ...
+# Subtest: no interceptar operación: Registrá una tarea: estudiar mañana
+ok 172 - no interceptar operación: Registrá una tarea: estudiar mañana
+  ---
+  duration_ms: 0.5526
+  type: 'test'
+  ...
+# Subtest: no interceptar operación: Marcá como completada la tarea 1
+ok 173 - no interceptar operación: Marcá como completada la tarea 1
+  ---
+  duration_ms: 0.1848
+  type: 'test'
+  ...
+# Subtest: no interceptar operación: Edita mi tarea 3
+ok 174 - no interceptar operación: Edita mi tarea 3
+  ---
+  duration_ms: 0.1166
+  type: 'test'
+  ...
+# Subtest: no interceptar operación: ¿Cuánto dinero tengo disponible?
+ok 175 - no interceptar operación: ¿Cuánto dinero tengo disponible?
+  ---
+  duration_ms: 0.1118
+  type: 'test'
+  ...
+# Subtest: tareas se preparan como datos estructurados
+ok 176 - tareas se preparan como datos estructurados
+  ---
+  duration_ms: 24.4869
+  type: 'test'
+  ...
+# Subtest: saldo y movimientos devuelven cantidades exactas
+ok 177 - saldo y movimientos devuelven cantidades exactas
+  ---
+  duration_ms: 0.8047
+  type: 'test'
+  ...
+# (node:12140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: valida dias, horas, solapamientos y turnos nocturnos
+ok 178 - valida dias, horas, solapamientos y turnos nocturnos
+  ---
+  duration_ms: 16.2158
+  type: 'test'
+  ...
+# Subtest: agenda persistente SQLite independiente del perfil
+ok 179 - agenda persistente SQLite independiente del perfil
+  ---
+  duration_ms: 41.6727
+  type: 'test'
+  ...
+# Subtest: no inventa disponibilidad; respeta bloques confirmados
+ok 180 - no inventa disponibilidad; respeta bloques confirmados
+  ---
+  duration_ms: 1.4782
+  type: 'test'
+  ...
+# Subtest: sin tiempo libre declarado no llama a Qwen ni inventa agenda
+ok 181 - sin tiempo libre declarado no llama a Qwen ni inventa agenda
+  ---
+  duration_ms: 1.103
+  type: 'test'
+  ...
+# Subtest: usa agenda estructurada local y bloquea horarios incorrectos
+ok 182 - usa agenda estructurada local y bloquea horarios incorrectos
+  ---
+  duration_ms: 0.6467
+  type: 'test'
+  ...
+# Subtest: pregunta que sabe de mi integra la agenda estructurada
+ok 183 - pregunta que sabe de mi integra la agenda estructurada
+  ---
+  duration_ms: 1.1823
+  type: 'test'
+  ...
+# Subtest: normalización, propuesta, confirmación y aprendizaje persistente por HTTP
+ok 184 - normalización, propuesta, confirmación y aprendizaje persistente por HTTP
+  ---
+  duration_ms: 1703.4738
+  type: 'test'
+  ...
+# (node:30812) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reglas equivalentes y parámetros validados sin Qwen
+ok 185 - reglas equivalentes y parámetros validados sin Qwen
+  ---
+  duration_ms: 26.9595
+  type: 'test'
+  ...
+# Subtest: Qwen propone solo IDs del contexto, no ejecuta ni inventa acciones
+ok 186 - Qwen propone solo IDs del contexto, no ejecuta ni inventa acciones
+  ---
+  duration_ms: 25.4732
+  type: 'test'
+  ...
+# Subtest: respuesta desconocida o inventada ofrece opciones de la habilidad
+ok 187 - respuesta desconocida o inventada ofrece opciones de la habilidad
+  ---
+  duration_ms: 13.0485
+  type: 'test'
+  ...
+# Subtest: corregir una propuesta aprende solo la acción elegida y evita valores particulares
+ok 188 - corregir una propuesta aprende solo la acción elegida y evita valores particulares
+  ---
+  duration_ms: 22.2527
+  type: 'test'
+  ...
+# Subtest: expresiones persisten entre procesos y rechaza negaciones antes de Qwen
+ok 189 - expresiones persisten entre procesos y rechaza negaciones antes de Qwen
+  ---
+  duration_ms: 353.8547
+  type: 'test'
+  ...
+# Subtest: títulos y expresiones aprendidas toleran errores pequeños sin ejecutar acciones
+ok 190 - títulos y expresiones aprendidas toleran errores pequeños sin ejecutar acciones
+  ---
+  duration_ms: 47.2698
+  type: 'test'
+  ...
+# Subtest: Qwen orienta sin contexto y el aprendizaje solo aparece tras confirmar la operación
+ok 191 - Qwen orienta sin contexto y el aprendizaje solo aparece tras confirmar la operación
+  ---
+  duration_ms: 25.6916
+  type: 'test'
+  ...
+# Subtest: el contexto no impide redirigir a otra habilidad y una corrección conserva la frase original
+ok 192 - el contexto no impide redirigir a otra habilidad y una corrección conserva la frase original
+  ---
+  duration_ms: 11.6152
+  type: 'test'
+  ...
+# Subtest: FIN-03: una solicitud incompleta de gasto se reconoce sin Qwen ni mutación
+ok 193 - FIN-03: una solicitud incompleta de gasto se reconoce sin Qwen ni mutación
+  ---
+  duration_ms: 8.0917
+  type: 'test'
+  ...
+# Subtest: FIN-13: gasto con etiquetas no se confunde con edición ni ingreso
+ok 194 - FIN-13: gasto con etiquetas no se confunde con edición ni ingreso
+  ---
+  duration_ms: 5.8849
+  type: 'test'
+  ...
+# Subtest: FIN-16: las comas separan la categoría de la descripción
+ok 195 - FIN-16: las comas separan la categoría de la descripción
+  ---
+  duration_ms: 1.9439
+  type: 'test'
+  ...
+# Subtest: TAR-02: al abrir una tarea sin describirla no se inventa una actividad
+ok 196 - TAR-02: al abrir una tarea sin describirla no se inventa una actividad
+  ---
+  duration_ms: 2.7522
+  type: 'test'
+  ...
+# Subtest: RES-05: declarar hábito no se clasifica como orden de tarea
+ok 197 - RES-05: declarar hábito no se clasifica como orden de tarea
+  ---
+  duration_ms: 1.4181
+  type: 'test'
+  ...
+# Subtest: Fechas de tarjetas: hoy y mañana legibles en zona Uruguay
+ok 198 - Fechas de tarjetas: hoy y mañana legibles en zona Uruguay
+  ---
+  duration_ms: 25.0364
+  type: 'test'
+  ...
+# Subtest: No se guarda un gasto con datos incompletos al confirmar
+ok 199 - No se guarda un gasto con datos incompletos al confirmar
+  ---
+  duration_ms: 1.0051
+  type: 'test'
+  ...
+# Subtest: ¿Qué tareas cumplí ayer?
+ok 200 - ¿Qué tareas cumplí ayer?
+  ---
+  duration_ms: 3.7051
+  type: 'test'
+  ...
+# Subtest: ¿Cuánto cobré de sueldo el mes anterior?
+ok 201 - ¿Cuánto cobré de sueldo el mes anterior?
+  ---
+  duration_ms: 1.152
+  type: 'test'
+  ...
+# Subtest: ¿Qué te pedí el 30 de octubre?
+ok 202 - ¿Qué te pedí el 30 de octubre?
+  ---
+  duration_ms: 2.2487
+  type: 'test'
+  ...
+# Subtest: Mostrame movimientos del 10 al 20 de octubre
+ok 203 - Mostrame movimientos del 10 al 20 de octubre
+  ---
+  duration_ms: 0.7471
+  type: 'test'
+  ...
+# Subtest: Listame los gastos de la semana pasada
+ok 204 - Listame los gastos de la semana pasada
+  ---
+  duration_ms: 0.5327
+  type: 'test'
+  ...
+# Subtest: ¿Cuáles fueron mis peticiones de hoy?
+ok 205 - ¿Cuáles fueron mis peticiones de hoy?
+  ---
+  duration_ms: 0.4566
+  type: 'test'
+  ...
+# Subtest: Mostrame tareas creadas el 1 de noviembre
+ok 206 - Mostrame tareas creadas el 1 de noviembre
+  ---
+  duration_ms: 0.7512
+  type: 'test'
+  ...
+# Subtest: ¿Cuáles son mis tareas para el 01/11/2026?
+ok 207 - ¿Cuáles son mis tareas para el 01/11/2026?
+  ---
+  duration_ms: 0.4373
+  type: 'test'
+  ...
+# Subtest: ¿Cuántos ingresos tuve en octubre de 2026?
+ok 208 - ¿Cuántos ingresos tuve en octubre de 2026?
+  ---
+  duration_ms: 1.2821
+  type: 'test'
+  ...
+# Subtest: Dame los movimientos entre 2026-10-31 y 2026-11-01
+ok 209 - Dame los movimientos entre 2026-10-31 y 2026-11-01
+  ---
+  duration_ms: 1.5121
+  type: 'test'
+  ...
+# Subtest: No responde a órdenes de alta o modificación
+ok 210 - No responde a órdenes de alta o modificación
+  ---
+  duration_ms: 0.4498
+  type: 'test'
+  ...
+# Subtest: Cruce de año, meses con días inválidos y rango invertido
+ok 211 - Cruce de año, meses con días inválidos y rango invertido
+  ---
+  duration_ms: 0.6665
+  type: 'test'
+  ...
+# Subtest: Los límites diarios siguen medianoche en Uruguay
+ok 212 - Los límites diarios siguen medianoche en Uruguay
+  ---
+  duration_ms: 0.3788
+  type: 'test'
+  ...
+# Subtest: La consulta de sueldo suma solo SQLite y presenta importes UYU
+ok 213 - La consulta de sueldo suma solo SQLite y presenta importes UYU
+  ---
+  duration_ms: 6.8615
+  type: 'test'
+  ...
+# Subtest: Consultas de tareas completadas y peticiones anteriores
+ok 214 - Consultas de tareas completadas y peticiones anteriores
+  ---
+  duration_ms: 1.3696
+  type: 'test'
+  ...
+# Subtest: Con un borrador abierto reconoce los 100 pesos antes de categoría y descripción
+ok 215 - Con un borrador abierto reconoce los 100 pesos antes de categoría y descripción
+  ---
+  duration_ms: 11.7361
+  type: 'test'
+  ...
+# Subtest: Un número dentro de la descripción no sustituye el importe
+ok 216 - Un número dentro de la descripción no sustituye el importe
+  ---
+  duration_ms: 3.2064
+  type: 'test'
+  ...
+# Subtest: Respuestas de aclaración sin ejemplos particulares
+ok 217 - Respuestas de aclaración sin ejemplos particulares
+  ---
+  duration_ms: 2.9544
+  type: 'test'
+  ...
+# Subtest: solo acepta cuatro perfiles definidos y seguros
+ok 218 - solo acepta cuatro perfiles definidos y seguros
+  ---
+  duration_ms: 2.0262
+  type: 'test'
+  ...
+# Subtest: rechaza archivos que no sean WAV
+ok 219 - rechaza archivos que no sean WAV
+  ---
+  duration_ms: 5.3873
+  type: 'test'
+  ...
+# Subtest: perfil original devuelve bytes idénticos y no llama a FFmpeg
+ok 220 - perfil original devuelve bytes idénticos y no llama a FFmpeg
+  ---
+  duration_ms: 4.5706
+  type: 'test'
+  ...
+# Subtest: perfil desconocido no ejecuta un comando externo
+ok 221 - perfil desconocido no ejecuta un comando externo
+  ---
+  duration_ms: 1.3312
+  type: 'test'
+  ...
+# Subtest: la ruta TTS rechaza estilo ajeno sin llamar a Piper
+ok 222 - la ruta TTS rechaza estilo ajeno sin llamar a Piper
+  ---
+  duration_ms: 0.8609
+  type: 'test'
+  ...
+# Subtest: voz juvenil genera WAV reproducible y conserva frecuencia
+ok 223 - voz juvenil genera WAV reproducible y conserva frecuencia
+  ---
+  duration_ms: 388.6474
+  type: 'test'
+  ...
+# Subtest: Calcula suma sin Ollama y guarda el resultado de un turno
+ok 224 - Calcula suma sin Ollama y guarda el resultado de un turno
+  ---
+  duration_ms: 27.8395
+  type: 'test'
+  ...
+# Subtest: No inventa resultado de respuestas antiguas ni de un cálculo ambiguo
+ok 225 - No inventa resultado de respuestas antiguas ni de un cálculo ambiguo
+  ---
+  duration_ms: 1.1005
+  type: 'test'
+  ...
+# Subtest: Una referencia de cálculo inicia borrador SIN guardar automáticamente
+ok 226 - Una referencia de cálculo inicia borrador SIN guardar automáticamente
+  ---
+  duration_ms: 7.0709
+  type: 'test'
+  ...
+# Subtest: El diálogo pide cada dato faltante de modo específico y conserva los demás
+ok 227 - El diálogo pide cada dato faltante de modo específico y conserva los demás
+  ---
+  duration_ms: 12.8888
+  type: 'test'
+  ...
+# (node:28864) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Recordá que xis es comida produce enseñanza con Alimentación
+ok 228 - Recordá que xis es comida produce enseñanza con Alimentación
+  ---
+  duration_ms: 6.8998
+  type: 'test'
+  ...
+# Subtest: Aprendé que facu significa universidad clasifica Educación
+ok 229 - Aprendé que facu significa universidad clasifica Educación
+  ---
+  duration_ms: 2.2943
+  type: 'test'
+  ...
+# Subtest: Permite olvidar un término explícitamente
+ok 230 - Permite olvidar un término explícitamente
+  ---
+  duration_ms: 0.6461
+  type: 'test'
+  ...
+# Subtest: No interpreta afirmaciones normales como orden de enseñanza
+ok 231 - No interpreta afirmaciones normales como orden de enseñanza
+  ---
+  duration_ms: 0.4028
+  type: 'test'
+  ...
+# Subtest: Crear tarea: no guardar sin confirmar
+ok 232 - Crear tarea: no guardar sin confirmar
+  ---
+  duration_ms: 2.997
+  type: 'test'
+  ...
+# Subtest: Confirmar tarea crea una vez; segunda confirmación no duplica
+ok 233 - Confirmar tarea crea una vez; segunda confirmación no duplica
+  ---
+  duration_ms: 0.8088
+  type: 'test'
+  ...
+# Subtest: Cancelar no modifica tareas
+ok 234 - Cancelar no modifica tareas
+  ---
+  duration_ms: 0.5789
+  type: 'test'
+  ...
+# Subtest: Corregir descripción y hora antes de guardar
+ok 235 - Corregir descripción y hora antes de guardar
+  ---
+  duration_ms: 6.0687
+  type: 'test'
+  ...
+# Subtest: Tarea sin descripción solicita dato; luego permite confirmar
+ok 236 - Tarea sin descripción solicita dato; luego permite confirmar
+  ---
+  duration_ms: 2.6545
+  type: 'test'
+  ...
+# Subtest: Hora sin fecha solicita fecha; respuesta mañana completa
+ok 237 - Hora sin fecha solicita fecha; respuesta mañana completa
+  ---
+  duration_ms: 0.8162
+  type: 'test'
+  ...
+# Subtest: Completar tarea requiere confirmar y no duplica
+ok 238 - Completar tarea requiere confirmar y no duplica
+  ---
+  duration_ms: 1.5057
+  type: 'test'
+  ...
+# Subtest: No confirma operación pendiente de completar con datos incompletos
+ok 239 - No confirma operación pendiente de completar con datos incompletos
+  ---
+  duration_ms: 0.3015
+  type: 'test'
+  ...
+# Subtest: El ID obsoleto no opera otro borrador
+ok 240 - El ID obsoleto no opera otro borrador
+  ---
+  duration_ms: 0.7995
+  type: 'test'
+  ...
+# Subtest: el historial guarda las operaciones reales y conserva los formularios dentro del chat
+ok 241 - el historial guarda las operaciones reales y conserva los formularios dentro del chat
+  ---
+  duration_ms: 1125.7637
+  type: 'test'
+  ...
+# Subtest: Identifica solicitud sin indicar el nuevo importe
+ok 242 - Identifica solicitud sin indicar el nuevo importe
+  ---
+  duration_ms: 4.1416
+  type: 'test'
+  ...
+# Subtest: No confunde el importe negado con el nuevo valor
+ok 243 - No confunde el importe negado con el nuevo valor
+  ---
+  duration_ms: 2.744
+  type: 'test'
+  ...
+# Subtest: Inicia la selección del movimiento, pide dato, y no actualiza antes de confirmar dos veces
+ok 244 - Inicia la selección del movimiento, pide dato, y no actualiza antes de confirmar dos veces
+  ---
+  duration_ms: 45.4785
+  type: 'test'
+  ...
+# Subtest: Comando que trae importe nuevo lo prepara solo después de elegir el movimiento
+ok 245 - Comando que trae importe nuevo lo prepara solo después de elegir el movimiento
+  ---
+  duration_ms: 2.283
+  type: 'test'
+  ...
+# Subtest: Mensaje inicial con importe negado pregunta por el valor correcto, no lo utiliza
+ok 246 - Mensaje inicial con importe negado pregunta por el valor correcto, no lo utiliza
+  ---
+  duration_ms: 2.4563
+  type: 'test'
+  ...
+# Subtest: La selección de otro ID o categoría no modifica nada
+ok 247 - La selección de otro ID o categoría no modifica nada
+  ---
+  duration_ms: 0.33
+  type: 'test'
+  ...
+# Subtest: Cancelar la selección no modifica ningún movimiento
+ok 248 - Cancelar la selección no modifica ningún movimiento
+  ---
+  duration_ms: 1.4489
+  type: 'test'
+  ...
+# Subtest: Fechas: hoy, ayer, día cercano, año actual y año anterior
+ok 249 - Fechas: hoy, ayer, día cercano, año actual y año anterior
+  ---
+  duration_ms: 2.175
+  type: 'test'
+  ...
+# Subtest: Una tarea sin fecha queda como flexible y no se planifica sin datos
+ok 250 - Una tarea sin fecha queda como flexible y no se planifica sin datos
+  ---
+  duration_ms: 7.2123
+  type: 'test'
+  ...
+# Subtest: Acepta 'Sí, es este' y variantes del texto que muestra la UI
+ok 251 - Acepta 'Sí, es este' y variantes del texto que muestra la UI
+  ---
+  duration_ms: 9.0802
+  type: 'test'
+  ...
+# Subtest: Si el importe nuevo ya coincide con el guardado, no propone confirmar una edición inexistente
+ok 252 - Si el importe nuevo ya coincide con el guardado, no propone confirmar una edición inexistente
+  ---
+  duration_ms: 4.5307
+  type: 'test'
+  ...
+# Subtest: Editar al mismo importe en una solicitud inicial tampoco genera un cambio
+ok 253 - Editar al mismo importe en una solicitud inicial tampoco genera un cambio
+  ---
+  duration_ms: 1.3826
+  type: 'test'
+  ...
+# Subtest: Cancela la selección textual con frase completa
+ok 254 - Cancela la selección textual con frase completa
+  ---
+  duration_ms: 1.3157
+  type: 'test'
+  ...
+# Subtest: transcripción JSON con dos segmentos
+ok 255 - transcripción JSON con dos segmentos
+  ---
+  duration_ms: 2.9827
+  type: 'test'
+  ...
+# Subtest: archivo sin segmentos no inventa respuesta
+ok 256 - archivo sin segmentos no inventa respuesta
+  ---
+  duration_ms: 0.455
+  type: 'test'
+  ...
+# Piper TTS: ECONNREFUSED
+# Subtest: TTS registra endpoints y valida texto antes de llamar a Piper
+ok 257 - TTS registra endpoints y valida texto antes de llamar a Piper
+  ---
+  duration_ms: 4.2592
+  type: 'test'
+  ...
+# Subtest: Piper devuelve audio WAV local, proxy lo entrega con audio/wav
+ok 258 - Piper devuelve audio WAV local, proxy lo entrega con audio/wav
+  ---
+  duration_ms: 1.6899
+  type: 'test'
+  ...
+# Subtest: Piper desconectado no bloquea otras rutas
+ok 259 - Piper desconectado no bloquea otras rutas
+  ---
+  duration_ms: 2.628
+  type: 'test'
+  ...
+1..259
+# tests 259
+# suites 0
+# pass 259
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24009.1328

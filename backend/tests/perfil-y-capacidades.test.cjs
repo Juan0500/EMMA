@@ -1,0 +1,51 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { crearPerfilUsuario, validarPerfil } = require("../perfil-usuario.cjs");
+const { crearGestorHabilidades } = require("../habilidades.cjs");
+const { deseaCapacidades, vistaHabilidades, instruccionesHabilidades } = require("../catalogo-consciente.cjs");
+test("perfil opcional: persistencia, cambios y borrado", (t)=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),"emma12-"));
+ const file=path.join(dir,"perfiles.sqlite");
+ const perfil=crearPerfilUsuario({dbPath:file});
+ t.after(()=>{perfil.cerrar();fs.rmSync(dir,{recursive:true,force:true});});
+ assert.equal(perfil.obtener().datos.rutina, "");
+ perfil.establecer({horarios:"Lunes a viernes de 9 a 17", intereses:"dibujar",objetivos:"organizarme"});
+ const segundo=crearPerfilUsuario({dbPath:file});
+ assert.equal(segundo.obtener().datos.intereses,"dibujar");
+ assert.match(segundo.contexto("rapida"),/dibujar/);
+ assert.doesNotMatch(segundo.contexto("rapida"),/autorizo/i);
+ segundo.cerrar();
+ assert.equal(perfil.eliminar().eliminado,true);
+ assert.equal(perfil.obtener().datos.intereses,"");
+});
+test("perfil rechaza campos no autorizados, objetos, exceso",()=>{
+ assert.throws(()=>validarPerfil({password:"a"}),/Campo/);
+ assert.throws(()=>validarPerfil({intereses:42}),/campo/);
+ assert.throws(()=>validarPerfil({rutina:"a".repeat(300)}),/campo/);
+ assert.equal(validarPerfil({}).horarios,"");
+});
+test("clasificador de presentación de habilidades no captura preguntas comunes",()=>{
+ assert.ok(deseaCapacidades("¿Qué podés hacer?"));
+ assert.ok(deseaCapacidades("EMMA, en qué me podés ayudar?"));
+ assert.ok(deseaCapacidades("bien, ¿qué sabés hacer?"));
+ assert.equal(deseaCapacidades("¿Cuál es mi saldo?"),false);
+ assert.equal(deseaCapacidades("Quiero registrar un gasto"),false);
+});
+test("vista de habilidades incluye catálogo real y filtra pendientes",t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),"emma12skills-"));
+ const app=crearGestorHabilidades({dbPath:path.join(dir,"test.sqlite")});
+ t.after(()=>{app.cerrar();fs.rmSync(dir,{recursive:true,force:true});});
+ assert.equal(vistaHabilidades("Qué podés hacer?",app).actuales.length,require('../skill-catalog.json').length);
+ assert.equal(vistaHabilidades("¿Qué habilidades tenés?",app).actuales.length,require('../skill-catalog.json').length);
+ assert.equal(vistaHabilidades("¿Cuál es mi saldo?",app),null);
+ assert.match(instruccionesHabilidades(app),/Consultar saldo/);
+ app.procesarMensaje("Anotá una habilidad: llamar por teléfono");
+ app.procesarMensaje("sí");
+ const view=vistaHabilidades("habilidades pendientes",app);
+ assert.equal(view.futuras.length,1);
+ assert.match(view.futuras[0].titulo,/llamar/);
+});

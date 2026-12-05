@@ -1,0 +1,308 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Artículo académico de EMMA
+% Estructura basada en mainTypeLess.tex, sin referencias externas.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage{float}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{fvextra}
+
+\sloppy
+\raggedbottom
+
+\title{EMMA: asistente personal local con inteligencia artificial y habilidades deterministas}
+
+\author{Juan Emanuel Carballo Childe\inst{1}}
+
+\address{
+Alumno del curso de Tecnologia em Análise e Desenvolvimento de Sistemas\\
+Instituto Federal Sul-rio-grandense -- Câmpus Sant'Ana do Livramento (IFSul)\\
+Sant'Ana do Livramento -- RS -- Brasil
+\email{
+  \parbox{\linewidth}{\centering
+    juanchilde.sl014@academico.ifsul.edu.br
+  }
+}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+EMMA is a personal assistant designed to run locally on a personal computer and, in an experimental mobile version, on an Android phone. The system combines a conversational interface, a compact Qwen language model, deterministic local skills, and SQLite persistence to manage tasks, personal finances, shopping lists, routines, memories, declarative modules, documents, and voice-related functions. This paper presents the development process, the architectural decisions adopted to reduce latency and prevent unintended operations, and the adaptation of the system to Android through Termux, llama.cpp, and a quantized GGUF model. The final desktop version prioritizes local intent recognition, contextual follow-up, structured data extraction, confirmation of sensitive changes, progressive response display, and request cancellation. The complete backend test suite executed on December 4, 2026 contained 316 successful cases; the frontend streaming suite added three successful cases, and the production interface was built without errors. On a Redmi Note 13 with 6 GB of RAM, the mobile prototype executed Qwen2.5-1.5B locally and reached 6.9 generated tokens per second in one observed run. The results support the technical feasibility of a private and extensible local assistant, while the absence of a native APK, the instability of long-running Android processes, and the incomplete mobile voice port remain relevant limitations.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Local artificial intelligence; Personal assistant; Natural language interface; SQLite; Android; Privacy.
+
+\begin{resumo}
+EMMA es un asistente personal diseñado para ejecutarse localmente en una computadora personal y, de forma experimental, en un teléfono Android. El sistema combina una interfaz conversacional, un modelo lingüístico Qwen compacto, habilidades locales deterministas y persistencia SQLite para administrar tareas, finanzas personales, compras, rutinas, recuerdos, módulos declarativos, documentos y funciones de voz. Este artículo presenta el proceso de desarrollo, las decisiones arquitectónicas adoptadas para reducir la latencia y evitar operaciones accidentales, y la adaptación a Android mediante Termux, llama.cpp y un modelo GGUF cuantizado. La versión final de escritorio prioriza el reconocimiento local de intenciones, la continuidad contextual, la extracción estructurada de datos, la confirmación de cambios sensibles, la visualización progresiva de la respuesta y la cancelación de solicitudes. La suite completa del backend ejecutada el 4 de diciembre de 2026 aprobó 316 casos; el frontend añadió tres pruebas de transmisión progresiva y compiló correctamente para producción. En un Redmi Note 13 con 6 GB de RAM, el prototipo móvil ejecutó localmente Qwen2.5-1.5B y alcanzó 6,9 tokens generados por segundo en una medición puntual. Los resultados respaldan la viabilidad técnica de un asistente local, privado y extensible, aunque permanecen como limitaciones la ausencia de una APK nativa, la inestabilidad de los procesos prolongados en Android y la portabilidad incompleta de la voz móvil.
+\end{resumo}
+
+\noindent\textbf{Palabras clave:} Inteligencia artificial local; Asistente personal; Lenguaje natural; SQLite; Android; Privacidad.
+
+\section{Introducción}
+
+Los asistentes digitales actuales suelen depender de servicios remotos para interpretar mensajes, conservar información y ejecutar funciones. Esta dependencia simplifica el acceso a modelos de gran tamaño, pero introduce condicionantes de conectividad, privacidad, costo y control sobre los datos personales. EMMA surge como una exploración de una alternativa local: un asistente capaz de conversar, organizar información personal y ejecutar habilidades verificables sin depender permanentemente de infraestructura externa.
+
+El proyecto comenzó como una aplicación web para computadora con tres áreas principales: conversación, tareas y finanzas. Posteriormente incorporó memoria personal, rutinas, compras, módulos declarativos, documentos, voz, historial y mecanismos de aprendizaje de expresiones. Durante esa evolución se observó que enviar cada mensaje al modelo lingüístico producía esperas innecesarias y respuestas poco confiables cuando la solicitud correspondía a una operación conocida. Por ello, la arquitectura pasó a separar las habilidades deterministas de la conversación abierta: primero se buscan intenciones locales y datos estructurados; el modelo se utiliza solamente cuando la solicitud es realmente conversacional o ambigua.
+
+La segunda línea de desarrollo consistió en comprobar si el asistente podía trasladarse a un teléfono Android sin utilizar servicios en la nube, acceso \textit{root} ni desbloqueo del dispositivo. Para ello se reutilizaron el frontend React, el backend Node.js y la base SQLite, y se reemplazó Ollama por llama.cpp ejecutado dentro de Termux. Esta adaptación permitió probar el modelo Qwen2.5-1.5B cuantizado, servir la interfaz desde el propio teléfono y conservar tareas de forma local.
+
+Este trabajo describe ambas etapas como partes de un mismo proceso, pero distingue sus evidencias. La versión de escritorio corresponde al estado final revisado el 4 de diciembre de 2026. La evidencia móvil proviene de una reconstrucción consolidada del 20 de noviembre de 2026 y de verificaciones manuales realizadas en un Redmi Note 13. Por lo tanto, las mejoras posteriores de escritorio no se atribuyen automáticamente a la versión Android.
+
+\section{Objetivos}
+
+El objetivo general fue desarrollar un asistente personal local que integrara un modelo de inteligencia artificial con herramientas verificables para la organización de información y actividades cotidianas, preservando el control del usuario sobre sus datos y sobre la ejecución de operaciones.
+
+Los objetivos específicos fueron:
+
+\begin{itemize}
+    \item construir una interfaz conversacional capaz de coordinar tareas, finanzas y otras habilidades sin exigir comandos rígidos;
+    \item ejecutar localmente el modelo lingüístico y almacenar los datos personales en SQLite;
+    \item diferenciar conversación abierta, consultas y modificaciones para reducir la latencia y evitar acciones accidentales;
+    \item mantener el contexto de una operación activa y solicitar únicamente los datos faltantes;
+    \item mostrar el progreso de interpretación y transmitir gradualmente las respuestas generadas;
+    \item permitir la cancelación de solicitudes y conservar confirmaciones antes de cambios sensibles;
+    \item ampliar el sistema mediante un catálogo de habilidades, expresiones aprendidas y módulos declarativos;
+    \item comprobar la viabilidad de ejecutar el asistente en un teléfono Android de recursos limitados;
+    \item evaluar el funcionamiento mediante pruebas automáticas y verificaciones manuales diferenciadas.
+\end{itemize}
+
+\section{Marco Teórico}
+
+\subsection{Asistencia local y privacidad}
+
+En EMMA, el concepto de asistencia local implica que el modelo, el backend y la persistencia se ejecutan en el dispositivo controlado por el usuario. Los mensajes utilizados para operar tareas, movimientos financieros, recuerdos o rutinas no necesitan enviarse a un proveedor externo. Este diseño reduce la exposición de información, pero no constituye por sí mismo cifrado, autenticación fuerte ni una auditoría completa de seguridad. La privacidad se abordó mediante aislamiento local, minimización de datos enviados al modelo y separación de las operaciones deterministas.
+
+\subsection{Arquitectura híbrida determinista y neuronal}
+
+Un modelo lingüístico pequeño puede interpretar expresiones variadas, pero no garantiza una salida estructurada correcta en cada solicitud. EMMA utiliza una arquitectura híbrida: las capacidades conocidas se representan como habilidades con parámetros, validaciones y adaptadores de ejecución; el modelo se reserva para conversación libre o interpretación de respuestas ambiguas. Esta división evita utilizar inferencia para saludos, consultas directas o acciones cuyos datos pueden extraerse mediante reglas verificables.
+
+El catálogo local contiene expresiones alternativas, intención, dominio y campos requeridos. El reconocedor compara las palabras del mensaje con las frases conocidas, tolera tildes y errores menores, y utiliza señales como períodos, identificadores e importes. Una coincidencia suficientemente segura selecciona la habilidad. Cuando existen varias interpretaciones cercanas, EMMA no ejecuta ninguna y solicita una aclaración.
+
+\subsection{Interacción conversacional con contexto}
+
+El contexto conversacional se organiza en dos niveles. El primero es el estado de una operación activa: si EMMA preguntó la fecha de una tarea, la respuesta siguiente se interpreta como fecha y no como una solicitud nueva. El segundo nivel corresponde a una ventana breve de hasta cinco mensajes anteriores para la conversación abierta con Qwen. Esta prioridad impide que una respuesta como ``mañana'' o ``sí'' sea enviada al clasificador general y pierda su relación con el paso anterior.
+
+\subsection{Persistencia y confirmación de operaciones}
+
+SQLite conserva tareas, movimientos, configuración financiera, historial, habilidades, expresiones, rutinas, compras y módulos. Los importes financieros se almacenan como enteros en centavos. Las modificaciones sensibles se preparan como propuestas y se aplican después de una confirmación. Los identificadores de operación y las transacciones reducen el riesgo de duplicación, especialmente en el cierre de compras y su registro financiero.
+
+\subsection{Modelo local y cuantización}
+
+La versión de escritorio utiliza Qwen2.5 de 1,5 mil millones de parámetros mediante Ollama. La versión Android utiliza una variante instructiva cuantizada Q4\_K\_M en formato GGUF, de aproximadamente 1,1 GB, ejecutada con llama.cpp. La cuantización reduce memoria y almacenamiento, aunque también limita la capacidad de razonamiento y la precisión de la extracción estructurada. Por esa razón, el modelo no constituye la única capa de decisión del asistente.
+
+\section{Metodología}
+
+\subsection{Requisitos y alcance de EMMA}
+
+El alcance inicial comprendió chat, tareas y finanzas. Durante el desarrollo se añadieron memoria personal, perfil, rutina semanal, prioridades, supermercado, módulos declarativos, habilidades futuras, música, lugares, documentos, voz, historial y chat temporal. Se establecieron tres condiciones transversales: los datos debían permanecer locales, las modificaciones importantes requerirían confirmación y el modelo no podría ejecutar código o SQL arbitrario sin validación.
+
+La adaptación móvil tuvo un alcance experimental. Se buscó ejecutar la interfaz, el backend, SQLite y el modelo en un Redmi Note 13 con 6 GB de RAM. No se planteó inicialmente una aplicación Android nativa, integración con GPS o lectura de notificaciones. Tampoco se consideró la sincronización automática entre las bases de la PC y del teléfono.
+
+\subsection{Selección tecnológica}
+
+El Cuadro~\ref{tab:tecnologias} resume las tecnologías principales y su función.
+
+\begin{table}[H]
+\centering
+\caption{Tecnologías utilizadas en EMMA.}
+\label{tab:tecnologias}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{|p{3.0cm}|p{3.0cm}|X|}
+\hline
+Componente & Tecnología & Responsabilidad \\ \hline
+Interfaz & React y Vite & Chat, paneles, guía, animaciones, audio y presentación de resultados. \\ \hline
+Servidor & Node.js y Express & API, coordinación de habilidades, validación, contexto y entrega del frontend. \\ \hline
+Persistencia & SQLite & Datos personales, operaciones, historial, rutinas, compras y módulos. \\ \hline
+Modelo en PC & Ollama y Qwen2.5-1.5B & Conversación libre e interpretación acotada cuando no basta la lógica local. \\ \hline
+Modelo en Android & llama.cpp y GGUF Q4\_K\_M & Inferencia local con menor consumo de memoria. \\ \hline
+Entorno móvil & Termux & Ejecución de Node.js, llama-server, scripts y herramientas de compilación. \\ \hline
+Voz en PC & whisper.cpp, FFmpeg y Piper & Transcripción y síntesis de voz mediante servicios locales. \\ \hline
+\end{tabularx}
+\par\smallskip
+{\small Fuente: Elaboración propia a partir del código y de los registros de desarrollo.\par}
+\end{table}
+
+React y Express permitieron reutilizar la misma estructura en computadora y teléfono. En Android se empleó \texttt{node:sqlite} mediante un adaptador compatible con la parte utilizada de \texttt{better-sqlite3}. Un puente HTTP conservó el contrato de Ollama en el puerto 11434 y tradujo las solicitudes al endpoint compatible con OpenAI de llama-server en el puerto 8080.
+
+\subsection{Diseño del prototipo}
+
+El flujo principal se estructuró en capas ordenadas:
+
+\begin{enumerate}
+    \item normalización del mensaje sin eliminar cifras, negaciones o datos relevantes;
+    \item comprobación de una operación o pregunta activa;
+    \item búsqueda de habilidades locales exactas y aproximadas;
+    \item extracción de parámetros incluidos en el mensaje;
+    \item solicitud conversacional de los campos faltantes;
+    \item ejecución directa de consultas seguras o preparación de una propuesta modificadora;
+    \item uso de Qwen solamente para conversación o ambigüedad no resuelta;
+    \item presentación progresiva del estado y del resultado.
+\end{enumerate}
+
+Las reglas locales no dependen de una frase única. Cada habilidad dispone de variantes asociadas a su acción y dominio. La similitud se calcula sobre cobertura de palabras y coincidencias aproximadas, con bonificaciones para señales como ``esta semana'' o ``tarea 3''. Un umbral mínimo y una diferencia exigida entre las dos mejores alternativas reducen selecciones arbitrarias. Las negaciones y el metadiscurso, por ejemplo ``no quiero crear una tarea'' o ``explicame cómo crear una tarea'', bloquean la ejecución.
+
+\subsection{Interfaz de usuario}
+
+La interfaz se diseñó alrededor del chat y utiliza vistas especializadas cuando la información resulta más comprensible de forma visual. Las tareas, el saldo, los movimientos, el supermercado, los módulos, el perfil y los documentos pueden mostrarse mediante tarjetas o paneles sin sustituir la interacción textual.
+
+Durante una solicitud se presentan estados como ``Buscando habilidad local'', ``Interpretando posible habilidad local'' y ``Preguntando al modelo''. La ruta de streaming entrega eventos NDJSON y fragmentos de texto a medida que se generan. Un control de cancelación aborta la solicitud en curso y libera el chat. El historial de mensajes enviados puede recorrerse con el teclado y el autocompletado propone comandos o habilidades relacionadas.
+
+La composición responsive contempla anchos de 850, 520 y 390 píxeles, altura dinámica \texttt{100dvh} y orientación horizontal de poca altura. El zorro animado representa reposo, pensamiento, saludo y resultado satisfactorio. Su posición y tamaño se conservan localmente, y la interfaz respeta la preferencia de movimiento reducido.
+
+\subsection{Módulos funcionales}
+
+\subsubsection{Tareas y finanzas}
+
+Las tareas admiten creación, consulta, edición, finalización y filtros temporales. Las expresiones de fecha y hora se normalizan a valores verificables antes de guardarse. Finanzas permite saldo inicial, ingresos, gastos, movimientos y consultas por período. Las cantidades escritas en cifras o palabras, como ``10 mil'' y ``diez mil'', se convierten en importes estructurados.
+
+\subsubsection{Supermercado y módulos declarativos}
+
+El supermercado administra listas mensuales, cotización BRL/UYU, cantidades, precios y productos recogidos. El cierre registra un único gasto financiero mediante una transacción. Los módulos declarativos permiten definir entidades y campos sin ejecutar código generado por el modelo; los registros pueden crearse, consultarse, editarse y archivarse con validaciones.
+
+\subsubsection{Perfil, memoria y rutina}
+
+El perfil conserva hechos voluntariamente declarados por el usuario. La rutina semanal utiliza bloques estructurados, valida solapamientos y distingue tiempo ocupado de disponibilidad confirmada. La memoria personal y las expresiones aprendidas requieren instrucciones explícitas y confirmación antes de persistir información.
+
+\subsubsection{Documentos, música y voz}
+
+El módulo documental permite consultar un servicio local configurado, con aislamiento durante la demostración. La biblioteca musical conserva metadatos y archivos importados al navegador. En la PC, la voz utiliza captura web, whisper.cpp, FFmpeg y Piper. La interfaz móvil conserva controles de grabación y reproducción, pero la portabilidad extremo a extremo de STT y TTS a Android no fue validada.
+
+\subsection{Adaptación a Android}
+
+El procedimiento móvil se realizó en las siguientes etapas:
+
+\begin{enumerate}
+    \item instalación del entorno Termux y de las herramientas de compilación;
+    \item compilación de \texttt{llama-cli} y \texttt{llama-server};
+    \item descarga del modelo Qwen2.5-1.5B-Instruct Q4\_K\_M;
+    \item prueba de inferencia en español y exposición de la API local;
+    \item sustitución del controlador SQLite de escritorio por un adaptador sobre \texttt{node:sqlite};
+    \item incorporación del puente Ollama--llama.cpp;
+    \item ejecución del backend y del frontend en el navegador Android;
+    \item compilación del frontend y entrega estática desde Express para eliminar la dependencia cotidiana de Vite;
+    \item incorporación de suspensión del modelo después de 60 segundos de inactividad;
+    \item experimentación con scripts, \texttt{tmux} y Termux:Widget para el arranque.
+\end{enumerate}
+
+Los servicios se vincularon a \texttt{127.0.0.1}: llama-server utilizó el puerto 8080, el puente el 11434 y EMMA el 3001. Esta disposición evitó exponer directamente el prototipo a la red local.
+
+\subsection{Medidas de seguridad y privacidad}
+
+Las medidas aplicadas fueron:
+
+\begin{itemize}
+    \item procesamiento y persistencia locales;
+    \item consultas SQL parametrizadas y validación de campos;
+    \item confirmación antes de escrituras sensibles;
+    \item cancelación sin modificación de datos;
+    \item transacciones para operaciones compuestas;
+    \item importes en centavos y claves únicas de operación;
+    \item separación entre historial conversacional y tablas funcionales;
+    \item chat temporal sin persistencia de mensajes;
+    \item restricción del modelo a identificadores y herramientas declaradas;
+    \item rechazo de comandos destructivos, valores no autorizados y resultados estructurados inválidos.
+\end{itemize}
+
+Estas medidas no incluyen cifrado de la base, autenticación multiusuario ni pruebas de penetración. El término ``local'' describe la ubicación del procesamiento, no una certificación integral de seguridad.
+
+\subsection{Procedimiento de evaluación}
+
+\subsubsection{Verificación funcional}
+
+La evaluación automática utilizó bases SQLite temporales y procesos aislados. Los casos comprobaron creación, consulta, edición, cancelación, confirmación, conservación de contexto, tolerancia ortográfica, streaming, módulos, voz, supermercado, seguridad y prevención de escrituras accidentales. Los servicios externos y el modelo fueron simulados cuando era necesario para obtener resultados reproducibles.
+
+\subsubsection{Pruebas de lenguaje libre}
+
+Se añadieron frases que no reproducen comandos predefinidos, entre ellas ``Mostrame mis tareas de esta semana'', ``mostrame mis tareaz desta semana'', ``qué sabés de mí'', ``organizame la semana'' y ``Poné leche en el carrito''. Las pruebas verificaron la habilidad seleccionada, la ausencia de llamadas al modelo, los datos extraídos y la enumeración de campos faltantes. También se evaluaron negaciones para comprobar que la similitud no autorizara modificaciones.
+
+\subsubsection{Verificación móvil}
+
+La evaluación móvil combinó confirmaciones manuales del usuario con inspección de código y pruebas automáticas sobre el snapshot disponible. Se registraron por separado: a) funciones ejecutadas en el Redmi; b) funciones presentes en el código; y c) pruebas ejecutadas fuera del teléfono. Esta separación evita presentar como validación móvil una capacidad solamente implementada.
+
+\subsubsection{Métricas y límites de la evaluación}
+
+Las métricas disponibles fueron cantidad de pruebas aprobadas, compilación del frontend y una observación puntual de tokens por segundo en Android. No se realizó un estudio con múltiples participantes, comparación sistemática contra asistentes remotos, medición de batería, temperatura, memoria a largo plazo o exactitud estadística del clasificador.
+
+\subsection{Disponibilidad del código}
+
+El código fuente de EMMA se encuentra disponible públicamente en:
+
+\begin{quote}
+\small\url{https://github.com/Juan0500/EMMA}
+\end{quote}
+
+El repositorio contiene el backend Node.js/Express, la interfaz React/Vite, los archivos de configuración de dependencias y los recursos visuales del prototipo. Los datos personales, bases SQLite, dependencias instaladas, compilaciones y modelos locales no forman parte del código publicado.
+
+\section{Resultados}
+
+\subsection{Evolución del prototipo y validación técnica}
+
+La versión de escritorio evolucionó desde reglas específicas para tareas y finanzas hasta un catálogo integrado de habilidades. En el cierre del 4 de diciembre de 2026, la suite oficial del backend ejecutó 316 pruebas, todas satisfactorias. La suite de transmisión NDJSON del frontend ejecutó tres pruebas satisfactorias. La compilación de producción transformó 61 módulos y finalizó sin errores. El análisis estático no presentó errores bloqueantes, aunque conservó advertencias de limpieza relacionadas con efectos React, dependencias y elementos no utilizados.
+
+El nuevo enrutamiento resolvió localmente solicitudes como ``Mostrame mis tareas de esta semana'', sin enviar el mensaje a Qwen y sin solicitar confirmación para una lectura. Cuando el mensaje ``Poné leche en el carrito'' no incluye cantidad, unidad o precio, EMMA conserva el producto reconocido, enumera los tres datos faltantes y permite continuar o cancelar. Las herramientas visuales sin parámetros, por ejemplo la configuración de voz, se abren directamente.
+
+\subsection{Funcionamiento del contexto, streaming y cancelación}
+
+Las pruebas confirmaron que una operación activa conserva prioridad sobre la detección de nuevas habilidades. Una respuesta breve completa el campo previamente solicitado y no reinicia el flujo. La conversación abierta recibe hasta cinco mensajes anteriores y mantiene el mensaje actual al final del contexto.
+
+La ruta de streaming mostró fases y fragmentos antes del resultado final. Una cancelación durante la consulta abortó el modelo o el trabajador aislado y dejó el chat disponible. Esta evidencia corresponde a la versión final de escritorio; el snapshot móvil v5 todavía utilizaba \texttt{stream:false} y no demostró cancelación efectiva de llama.cpp.
+
+\subsection{Resultados de la versión móvil}
+
+En el Redmi Note 13 se confirmó la compilación de llama.cpp, la presencia del modelo cuantizado y una respuesta en español desde \texttt{llama-cli}. También respondieron los endpoints locales de salud y conversación. El backend de EMMA fue accesible en el puerto 3001 y permitió crear, consultar y conservar tareas. Después de compilar React, la interfaz se sirvió desde Express sin mantener Vite activo.
+
+En una ejecución observada, Qwen produjo 6,9 tokens/s de generación y procesó el prompt a 13,7 tokens/s. Esta medición es puntual y no representa un promedio. La propiedad \texttt{is\_sleeping:true} confirmó la suspensión del modelo por inactividad. El inicio manual desde Termux funcionó; los accesos de Termux:Widget continuaron cerrándose o perdiendo estabilidad después de algunos segundos.
+
+Sobre la reconstrucción móvil v5 se ejecutaron 31 pruebas dirigidas, todas aprobadas, y se verificó sintácticamente un conjunto de 72 archivos \texttt{.cjs}. Estas pruebas respaldan la lógica inspeccionada, pero no sustituyen una prueba integral en el teléfono.
+
+\begin{table}[H]
+\centering
+\caption{Síntesis de resultados verificables.}
+\label{tab:resultados}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{|X|r|X|}
+\hline
+Conjunto & Resultado & Alcance \\ \hline
+Suite final del backend de escritorio & 316/316 & Funciones, regresiones, seguridad, contexto, SQL, voz y habilidades. \\ \hline
+Streaming del frontend & 3/3 & Fragmentos NDJSON, prefijos y propagación de errores HTTP. \\ \hline
+Compilación frontend & Correcta & 61 módulos transformados para producción. \\ \hline
+Pruebas dirigidas del snapshot móvil & 31/31 & Móvil v5, chat, guía, tour y supermercado en entorno aislado. \\ \hline
+Inferencia manual en Redmi Note 13 & 6,9 tokens/s & Una ejecución de generación con Qwen2.5-1.5B Q4\_K\_M. \\ \hline
+\end{tabularx}
+\par\smallskip
+{\small Fuente: Elaboración propia a partir de las ejecuciones y registros del proyecto.\par}
+\end{table}
+
+\subsection{Discusión y limitaciones de las evidencias}
+
+Los resultados muestran que un modelo compacto puede aportar conversación local en un equipo personal y en un teléfono de 6 GB, siempre que las operaciones frecuentes no dependan exclusivamente de él. La mayor mejora arquitectónica no fue aumentar el tamaño del modelo, sino reducir las decisiones que se le delegan. Las consultas conocidas se volvieron rápidas y reproducibles, mientras que la confirmación y las validaciones conservaron el control del usuario.
+
+La cantidad de pruebas demuestra estabilidad interna en los escenarios codificados, pero no mide comprensión general del español. Las variantes de lenguaje libre se basan en un catálogo amplio y tolerancia aproximada; una expresión completamente nueva o dos intenciones simultáneas todavía pueden requerir aclaración. El umbral de similitud evita muchas activaciones accidentales, aunque deberá evaluarse con un corpus mayor de mensajes reales.
+
+La evidencia móvil presenta limitaciones adicionales. El código disponible es una reconstrucción v5 y puede diferir del teléfono actual. No existe APK, servicio Android persistente, geolocalización, lectura de notificaciones ni funcionamiento continuo comprobado después de reiniciar o suspender el dispositivo. La voz heredada de Windows no fue validada de extremo a extremo en Android. Tampoco se midieron batería, temperatura, RAM estable, latencia total, precisión de voz o accesibilidad con TalkBack.
+
+La medición de 6,9 tokens/s corresponde a una ejecución y no permite comparar formalmente el teléfono con la PC. Del mismo modo, las 31 pruebas móviles dirigidas se ejecutaron sobre el código reconstruido y no acreditan que cada módulo se haya utilizado manualmente en el Redmi. Las capacidades de streaming y cancelación de la versión final de escritorio no deben atribuirse al snapshot móvil sin una nueva portabilidad y verificación.
+
+\section{Conclusiones y trabajo futuro}
+
+Se desarrolló EMMA como un asistente personal local compuesto por una interfaz React, un backend Express, persistencia SQLite y un modelo Qwen compacto. La arquitectura final separa el lenguaje abierto de las operaciones deterministas, reconoce habilidades dentro de mensajes libres, extrae los datos disponibles, mantiene el contexto de una acción activa y solicita únicamente la información faltante. Las modificaciones sensibles permanecen sujetas a confirmación, mientras que las consultas seguras pueden resolverse inmediatamente.
+
+La validación final de escritorio aprobó 316 pruebas del backend y tres pruebas de streaming del frontend, además de completar la compilación de producción. Estos resultados respaldan el funcionamiento del catálogo de habilidades, el contexto, la persistencia, las confirmaciones, la cancelación y los mecanismos de seguridad implementados. No demuestran, sin embargo, comprensión ilimitada del lenguaje ni equivalencia con modelos de mayor tamaño.
+
+La adaptación a Android demostró la factibilidad de ejecutar Qwen2.5-1.5B, Express, React y SQLite en un Redmi Note 13 mediante Termux y llama.cpp. Se verificaron inferencia, API local, interfaz y persistencia básica de tareas. El prototipo móvil mantiene una dependencia operativa de Termux y no ofrece todavía la integración o estabilidad de una aplicación nativa.
+
+Como trabajo futuro se propone trasladar a Android el enrutamiento final, el streaming y la cancelación; empaquetar el sistema como aplicación o servicio nativo; estabilizar el arranque y la ejecución en segundo plano; portar y medir STT/TTS local; evaluar consumo de memoria, batería y temperatura; probar accesibilidad y múltiples tamaños de pantalla; construir un corpus de solicitudes reales para calibrar el reconocedor; y realizar estudios con más usuarios que permitan medir utilidad, precisión y latencia percibida.
+
+\end{document}
