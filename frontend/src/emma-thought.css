@@ -1,0 +1,49 @@
+.emma-zorro-v21.flotante.thought-open{z-index:45}
+.emma-thought{position:fixed;display:flex;flex-direction:column;box-sizing:border-box;min-width:0;max-width:calc(100vw - 16px);border:1px solid #ecd1b9;border-radius:24px;background:#fffdf9;box-shadow:0 14px 55px #58321f30;pointer-events:auto;user-select:text;color:#583925;overflow:hidden}
+.thought-heading{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid #efdfd0;background:linear-gradient(115deg,#fff5e9,#fffdf9);flex-shrink:0}
+.thought-heading>div{display:grid;gap:3px;flex:1}.thought-heading small{font-size:9px;letter-spacing:.12em;color:#a16b48}.thought-heading strong{font-size:16px}
+.thought-heading button{min-width:34px;min-height:34px;padding:5px;border-radius:11px}
+.thought-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:13px 14px 24px}
+.thought-scroll:focus-visible{outline:2px solid #db8e58;outline-offset:-3px}
+.thought-tabs{display:flex;flex-wrap:wrap;gap:5px;position:sticky;top:-13px;background:#fffdf9;padding:6px 0 10px;z-index:2}
+.thought-tabs button{font-size:12px;padding:7px 10px}.thought-tabs button[aria-selected=true]{background:#ffdfc4;border-color:#db9c6e}
+.thought-note{font-size:13px;color:#88664d;line-height:1.5;margin:8px 0 12px}
+.thought-scroll .emma-tour-chat{margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.thought-scroll .emma-tour-chat-heading{display:none}.thought-scroll .emma-tour-chat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.thought-scroll .emma-tour-chat-actions{display:flex;flex-wrap:wrap;gap:6px}.thought-scroll .emma-tour-chat button{white-space:normal}
+.thought-scroll .skill-form{padding:10px}.thought-scroll .pending-card{margin:10px 0}.thought-scroll .emma-chat-learn{min-width:0}
+.thought-scroll input,.thought-scroll select,.thought-scroll textarea{max-width:100%;box-sizing:border-box}
+.thought-skills h3{margin:6px 0 12px}.thought-skills>input{width:100%;padding:10px;border:1px solid #e3c9b3;border-radius:11px;margin-bottom:10px}
+.thought-skills summary{cursor:pointer;padding:12px 0;font-weight:600}.thought-skills summary small{float:right;font-weight:400}.thought-skills details{border-bottom:1px solid #efddcb}
+.thought-skills .skill-actions{display:flex;flex-direction:column;gap:6px;padding-bottom:12px}.thought-skills .skill-actions button{text-align:left}
+.thought-size{display:flex;gap:12px;padding:9px 16px;background:#fff6ec}.thought-size label{display:grid;gap:4px;flex:1;font-size:11px}.thought-size input{width:100%}
+.thought-resize{position:absolute;bottom:0;right:0;border:0;background:transparent;border-radius:0;padding:4px 7px;color:#b88159;cursor:nwse-resize;touch-action:none;min-height:24px}
+.emma-thought-dots{position:fixed;display:grid;gap:5px;pointer-events:none}.emma-thought-dots i{width:11px;height:11px;border:1px solid #e4c4a9;background:#fffdf9;border-radius:50%}.emma-thought-dots i:last-child{width:6px;height:6px;margin-left:8px}
+.emma-thought-toggle{position:absolute;left:0;top:0;pointer-events:auto;border-radius:50%;padding:6px 9px;min-width:35px;min-height:35px;box-shadow:0 3px 9px #663c2420}
+@media(max-width:600px){.thought-heading{padding:10px 12px}.thought-scroll{padding:10px 10px 24px}.thought-scroll .emma-tour-chat-grid{grid-template-columns:1fr 1fr}.thought-tabs{top:-10px}.thought-tabs button{font-size:11px;padding:6px 8px}}
+
+/* La guía grande reserva espacio; el zorro ocupa su propio margen lateral. */
+.app-shell.guide-docked .main-content{width:calc(100% - var(--guide-reserve-width));max-width:none;margin-left:0;margin-right:var(--guide-reserve-width)}
+.app-shell.guide-stacked .main-content{margin-bottom:var(--guide-reserve-height)}
+.emma-thought{font-size:13px;line-height:1.45;border-radius:18px;box-shadow:0 8px 30px #58321f1a}
+.thought-heading{padding:10px 12px}.thought-heading strong{font-size:14px}.thought-heading small{font-size:9px}
+.thought-scroll{padding:10px 12px 24px}.thought-tabs{gap:4px;position:static;padding:0 0 10px}.thought-tabs button{font-size:11px;min-height:30px;padding:5px 8px}
+.emma-thought button,.emma-thought input,.emma-thought select,.emma-thought textarea{font-size:12px}
+.emma-thought .thought-note{font-size:12px;margin:0 0 10px}
+.guide-welcome h2,.guide-step h2{font-size:17px;line-height:1.3;margin:12px 0 9px;color:#633e28}
+.guide-welcome p,.guide-step p{font-size:13px;line-height:1.55;margin:10px 0;color:#6f5949}
+.guide-eyebrow,.guide-suggestion>span{font-size:9px;letter-spacing:.09em;font-weight:700;color:#a46e48}
+.guide-how{display:grid;gap:8px;padding:12px;background:#fff5e9;border-radius:12px;font-size:12px;margin:14px 0}
+.guide-phrase{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:13px;font-weight:500;line-height:1.5;background:#fff4e5;border:1px solid #efd5b3;border-radius:12px;padding:12px;margin-top:8px;color:#754223;user-select:text}
+.guide-step-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#977357}
+.guide-progress{height:4px;background:#f1e3d3;border-radius:5px;margin:8px 0 16px;overflow:hidden}.guide-progress span{height:100%;display:block;background:#e79d63}
+.guide-suggestion{margin:16px 0}.guide-step .guide-hint{font-size:11px;color:#947a65}
+.guide-step footer{border-top:1px solid #f0e1d3;margin-top:18px;padding-top:10px;font-size:10px;color:#9a7b63}
+.guide-stack .thought-heading{padding:7px 10px}.guide-stack .thought-scroll{padding:8px 10px 20px}
+.guide-stack .thought-tabs{gap:3px}.guide-stack .thought-tabs button{font-size:10px;padding:4px 6px;min-height:27px}
+.guide-stack .guide-step h2{font-size:15px}.guide-stack .guide-step p{font-size:12px}
+@media(max-width:650px){.app-shell.guide-stacked .welcome-panel{display:none}.guide-stack .thought-size{padding:5px 10px}.guide-stack .thought-heading strong{font-size:12px}}
+
+.emma-thought .guide-fill{text-align:left;width:100%;font-size:13px;white-space:pre-wrap;line-height:1.5;font-weight:500;display:grid;gap:8px}
+.guide-fill small{font-size:10px;font-weight:400;color:#a07755}
+.emma-thought .guide-send{font-size:11px;background:transparent;margin-top:7px;padding:6px 9px;color:#8d5a38}

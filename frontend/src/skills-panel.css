@@ -1,0 +1,35 @@
+/* EMMA 11: administrador de habilidades dentro de Configuración. */
+.emma-skills-panel { margin-top:24px; padding:16px; border:1px solid #e9ccba; border-radius:18px; background:#fff7f0; color:#694530; }
+.emma-skills-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.emma-skills-heading h3 { margin:0 0 4px; font-size:17px; }
+.emma-skills-panel p { margin:0; line-height:1.5; }
+.emma-skills-heading p { font-size:12px; color:#826b5f; }
+.emma-skills-panel button { border:1px solid #dcbba6; border-radius:10px; background:#fffaf6; color:#784831; padding:9px 11px; cursor:pointer; font-weight:700; }
+.emma-skills-panel button:disabled { opacity:.55; cursor:not-allowed; }
+.emma-skills-counters { display:flex; flex-wrap:wrap; gap:7px; margin:14px 0; }
+.emma-skills-counters span { font-size:12px; border:1px solid #f1d8c7; border-radius:10px; background:#fff; padding:7px 9px; }
+.emma-skills-counters strong { font-size:15px; }
+.emma-skills-tabs { display:flex; gap:7px; margin-bottom:12px; }
+.emma-skills-tabs button { flex:1; }
+.emma-skills-tabs button.selected { color:white; background:#b56b48; border-color:#b56b48; }
+.emma-skills-filters { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:12px; }
+.emma-skills-filters label, .emma-skill-create label { font-size:12px; font-weight:700; display:grid; gap:5px; }
+.emma-skills-filters select, .emma-skills-filters input, .emma-skill-create input { min-width:0; width:100%; padding:9px 10px; border-radius:10px; background:white; border:1px solid #dcbba6; color:#573e30; font:inherit; }
+.emma-skills-search { grid-column:1 / -1; }
+.emma-skills-list { display:grid; gap:8px; max-height:340px; overflow-y:auto; padding-right:2px; }
+.emma-skill-item { border:1px solid #efd9c8; background:white; border-radius:12px; padding:11px; display:grid; gap:7px; overflow-wrap:anywhere; }
+.emma-skill-item strong { font-size:13px; font-weight:750; line-height:1.4; }
+.emma-skill-item small { display:block; margin-top:3px; color:#94725e; font-size:11px; }
+.emma-skill-item p { font-size:12px; color:#785c4e; }
+.emma-skill-line { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; }
+.emma-skill-state { font-size:11px; border-radius:30px; padding:4px 7px; color:#926336; background:#fff1d9; white-space:nowrap; }
+.emma-skill-state.implementada { color:#397353; background:#e8f4e9; }
+.emma-skills-panel .emma-skill-change { justify-self:start; font-size:12px; padding:7px 9px; }
+.emma-skill-create { margin-top:15px; border-top:1px solid #e5cebf; padding-top:13px; display:grid; gap:9px; }
+.emma-skill-create button { justify-self:start; background:#b56b48; color:white; border-color:#b56b48; }
+.emma-skill-create small { color:#826b5f; font-size:11px; line-height:1.45; }
+.emma-skills-panel .emma-skills-empty, .emma-skills-panel .emma-skills-note { color:#8b6e60; font-size:12px; margin-top:11px; }
+.emma-skills-panel .emma-skills-error, .emma-skills-panel .emma-skills-success { margin:10px 0; font-size:12px; padding:9px; border-radius:9px; }
+.emma-skills-panel .emma-skills-error { color:#9c2929; background:#fff0ee; }
+.emma-skills-panel .emma-skills-success { color:#257448; background:#edf7ee; }
+@media (max-width:440px) { .emma-skills-panel { padding:11px; } .emma-skills-heading { flex-wrap:wrap; } .emma-skills-filters { grid-template-columns:1fr; } .emma-skills-search { grid-column:auto; } }

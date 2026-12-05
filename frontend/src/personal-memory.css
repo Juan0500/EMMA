@@ -1,0 +1,15 @@
+/* Sprint 8: los recuerdos se administran sin salir del chat. */
+.memory-settings { margin-top: 14px; padding: 14px; background: #fff8f2; border: 1px solid #f1d8c6; border-radius: 14px; }
+.memory-settings-heading { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.memory-settings h3 { margin: 0 0 5px; font-size: 16px; color: #5b3a2e; }
+.memory-settings p { margin: 0; font-size: 12px; line-height: 1.5; color: #84604f; }
+.memory-settings-heading button, .memory-forget { border: 1px solid #edc5a7; background: #fff; color: #8c4a29; border-radius: 9px; padding: 7px 10px; cursor: pointer; font: inherit; font-size: 12px; flex-shrink: 0; }
+.memory-settings button:focus-visible { outline: 3px solid #ff9b74; outline-offset: 2px; }
+.memory-example { margin: 10px 0; padding: 10px; border-radius: 10px; background: #fff; color: #6a4937; font-size: 12px; line-height: 1.6; }
+.memory-empty { margin: 12px 0 !important; }
+.memory-error { margin: 10px 0 !important; color: #a13535 !important; }
+.memory-item { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #f0d8c8; }
+.memory-item-text { min-width: 0; display: grid; gap: 3px; color: #5b3a2e; font-size: 13px; overflow-wrap: anywhere; }
+.memory-item-text span { color: #826354; font-size: 12px; }
+.memory-forget:hover, .memory-settings-heading button:hover { background: #fff0e5; }
+@media(max-width: 520px) { .memory-settings { padding: 11px; } }

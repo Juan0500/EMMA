@@ -1,0 +1,44 @@
+/* Tarjeta de confirmación financiera. Complementa el index.css actual. */
+.emma-pending {
+  max-width: 690px;
+  margin: 8px auto 20px;
+  border: 1px solid #536694;
+  background: #182438;
+  border-radius: 15px;
+  padding: 17px;
+}
+.emma-pending-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #aebeff;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.emma-pending-summary {
+  font-size: 14px;
+  color: #f0f3ff;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.emma-pending-buttons { display: flex; gap: 9px; margin-top: 15px; flex-wrap: wrap; align-items: center; }
+.emma-action {
+  border: 1px solid #56657f;
+  background: #303d54;
+  color: white;
+  border-radius: 9px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+.emma-action:hover:not(:disabled) { filter: brightness(1.15); }
+.emma-action:focus-visible { outline: 2px solid #acb9ff; outline-offset: 2px; }
+.emma-action:disabled { opacity: 0.45; cursor: not-allowed; }
+.emma-action-ok { background: #287455; border-color: #42a578; }
+.emma-action-cancel { background: #3c3039; border-color: #7a5962; }
+.emma-pending-help { font-size: 13px; color: #bdc9df; flex: 1; min-width: 160px; }
+@media (max-width: 700px) {
+  .emma-pending { margin: 8px 4px 16px; padding: 13px; }
+  .emma-pending-buttons .emma-action { flex: 1; }
+}

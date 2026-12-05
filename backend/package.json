@@ -1,0 +1,19 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.cjs ../tests/*.test.cjs ../tests/*.test.mjs",
+    "dev": "node --watch server.cjs",
+    "start": "node server.cjs",
+    "android": "node iniciar-android.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "express": "^5.3.0"
+  }
+}

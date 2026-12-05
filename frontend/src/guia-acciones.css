@@ -1,0 +1,14 @@
+/* El selector forma parte de una burbuja normal del chat, sin barra flotante. */
+.emma-guia{background:transparent;border:0;padding:10px 0 0;margin:0;max-width:600px;color:inherit}
+.emma-guia-encabezado{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.emma-guia-encabezado strong{font-size:15px}.emma-guia-encabezado small,.emma-guia-oferta small{font-size:12px;opacity:.75}
+.emma-guia-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:10px}
+.emma-guia button{border:1px solid #d7a889;border-radius:10px;background:#fff9f2;color:#684733;padding:10px;font:inherit;text-align:left;cursor:pointer}
+.emma-guia button:hover{background:#fff1e2}.emma-guia button:disabled{opacity:.55;cursor:default}
+.emma-guia-form,.emma-guia-oferta{display:flex;flex-direction:column;gap:10px}
+.emma-guia-form label,.emma-guia-oferta label{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.emma-guia-form input,.emma-guia-oferta input{min-width:0;width:100%;box-sizing:border-box;border:1px solid #d7a889;border-radius:9px;background:white;color:#40302a;padding:10px;font:inherit}
+.emma-guia-oferta p{margin:0}
+.emma-guia .emma-guia-cancelar{margin-top:10px;border:0;background:transparent;text-decoration:underline;font-size:12px;padding:3px}
+.emma-guia-chat{max-width:100%}.emma-guia-chat .message-content{max-width:min(100%,660px)}
+.emma-guia-chat .message-bubble{width:auto;box-sizing:border-box}

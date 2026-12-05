@@ -1,0 +1,14 @@
+/* Estilos propios, no dependen de paneles retirados en EMMA 16. */
+.emma-skill-chat{display:grid;gap:11px;margin:8px 0 12px;padding:16px;max-width:100%;border:1px solid #e9ceb9;border-radius:18px;background:linear-gradient(145deg,#fff4e9,#fffbf7);box-shadow:0 6px 18px #6b443409}
+.emma-skill-chat h3{margin:0;font-size:1rem;color:#613e2c}
+.emma-skill-chat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px}
+.emma-skill-chat-item{min-width:0;display:grid;gap:6px;padding:13px;border:1px solid #ead6c5;border-radius:13px;background:#fff;box-shadow:0 3px 9px #75432208}
+.emma-skill-chat-item strong{color:#4d342a;font-size:.93rem}.emma-skill-chat-item small{color:#946d55;font-size:.75rem}.emma-skill-chat-item p{margin:0;color:#6c5a51;font-size:.82rem;line-height:1.4;overflow-wrap:anywhere}
+.message-avatar.emma,.message-avatar.you{overflow:hidden;padding:0}.emma-chat-avatar-image{display:block;width:100%;height:100%;object-fit:cover}
+.emma-avatar-config{display:grid;gap:8px;margin:12px 0;padding:14px;border:1px solid #ead7c7;border-radius:13px;background:#fff7f0}
+.emma-avatar-config label{font-weight:700;font-size:13px}.emma-avatar-config input{max-width:100%;font-size:12px}.emma-avatar-config button{justify-self:start;border:1px solid #e5baa1;background:#fff;padding:8px;border-radius:9px;color:#79462e}
+.emma-avatar-config small{font-size:12px;color:#805e4c}
+.emma-intent-preview{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:5px 4px 9px;min-height:27px;color:#826353;font-size:12px}
+.emma-intent-preview strong{border:1px solid #dfbfa6;background:#fff3e8;border-radius:100px;padding:3px 9px;font-size:11px;color:#78482f}
+.emma-intent-preview[data-status="unknown"] strong{border-color:#dfd2c5;background:#f6f2ee;color:#736a63}
+.emma-intent-preview[data-status="error"] strong{border-color:#f2b1ab;background:#fff4f3}

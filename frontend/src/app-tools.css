@@ -1,0 +1,95 @@
+.app-tools { position: relative; }
+.tools-bar { display:flex; align-items:center; gap:6px; padding:0 0 7px; }
+.tools-bar button { border:1px solid var(--line); background:#fffaf6; color:var(--brown); padding:7px 12px; border-radius:10px; font-size:13px; font-weight:600; display:flex; align-items:center; gap:12px; }
+.tools-bar button:hover,.tools-bar button.selected { background:#ffeadb; border-color:#e5b697; }
+.tools-bar .tools-help { margin-left:auto; border-color:transparent; background:transparent; }
+.app-tools-panel { position:absolute; z-index:20; bottom:calc(100% + 14px); left:0; width:min(520px,100%); max-height:min(62dvh,560px); overflow-y:auto; overscroll-behavior:contain; background:#fffdf9; border:1px solid #e9cdb9; border-radius:20px; box-shadow:0 12px 46px #51301f28; padding:20px; }
+.tools-close { position:absolute; right:12px; top:10px; width:30px; height:30px; border:0; border-radius:50%; background:#f7eee7; color:var(--brown); font-size:22px; }
+.tools-heading { display:flex; align-items:center; gap:10px; padding-right:22px; margin-bottom:15px; }
+.tools-heading h2 { font-size:20px; margin:0 0 5px; letter-spacing:-.02em; }
+.tools-heading p,.tools-caption { font-size:12px; color:#80695e; margin:0; line-height:1.5; }
+.tools-search,.documents-panel textarea { width:100%; border:1px solid #d9c5b7; border-radius:10px; padding:11px; font:inherit; color:var(--brown); background:white; }
+.skill-groups { margin-top:12px; }
+.skill-groups details { border-top:1px solid var(--line); }
+.skill-groups summary { padding:13px 0; cursor:pointer; font-size:14px; font-weight:700; }
+.skill-groups summary span { float:right; color:var(--muted); font-weight:400; font-size:12px; margin-right:4px; }
+.skill-actions { display:grid; grid-template-columns:1fr 1fr; gap:7px; padding-bottom:13px; }
+.skill-actions button { display:flex; align-items:center; justify-content:space-between; gap:8px; border:1px solid #eddfd5; border-radius:10px; padding:11px; background:white; color:var(--brown); text-align:left; font-size:13px; min-height:42px; }
+.skill-actions button:hover { border-color:#d38a5f; background:#fff3e8; }
+.document-upload { display:block; border:1px dashed #d4a27f; background:#fff7ee; padding:16px; border-radius:12px; }
+.document-upload strong,.document-upload span { display:block; }
+.document-upload span { font-size:12px; color:var(--muted); margin:5px 0 12px; }
+.document-upload input { max-width:100%; font-size:12px; }
+.documents-panel .tools-caption { margin:8px 0 14px; }
+.document-list h3 { font-size:13px; margin:16px 0 8px; }
+.document-list ul { padding-left:20px; margin:0 0 16px; max-height:100px; overflow:auto; font-size:12px; overflow-wrap:anywhere; }
+.document-list p { color:var(--muted); font-size:12px; }
+.documents-panel form label { display:grid; gap:7px; font-size:13px; font-weight:600; }
+.tools-primary { background:#86523b; color:#fff; border:0; border-radius:10px; padding:11px 16px; margin-top:10px; }
+.tools-heading>button { border:1px solid var(--line); background:white; color:var(--brown); border-radius:8px; padding:7px; font-size:12px; }
+.tools-error,.tools-success { font-size:13px; line-height:1.5; padding:10px; border-radius:9px; }
+.tools-error { color:#923c2b; background:#fff0ea; }
+.tools-success { color:#275d40; background:#edf7ed; }
+.model-offline .status-dot { background:#b27643; }
+.model-checking .status-dot { background:#aaa; }
+.app-header { padding-top:7px; padding-bottom:7px; }
+.brand-fox { width:40px; height:40px; border-radius:12px; }
+.brand-text strong { font-size:21px; }
+.main-content { padding-top:8px; gap:7px; }
+.chat-stream { border-radius:18px; padding:20px; scrollbar-gutter:stable; }
+.chat-footer { padding:9px 11px; }
+.welcome-panel,.welcome-panel:not(.compact) { min-height:0; padding:12px 20px; border-radius:18px; }
+.welcome-panel h1 { font-size:21px; margin:0 0 5px; }
+.welcome-panel .eyebrow { display:none; }
+.welcome-panel .hero-fox { height:76px; max-width:100px; }
+.message-content { min-width:0; }
+.message-bubble { overflow-wrap:anywhere; }
+.history-actions { margin:0 3px; }
+.history-tabs { padding-top:0; padding-bottom:0; }
+.footer-context { display:none; }
+button:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid #c36d40; outline-offset:3px; }
+@media(max-width:600px) {
+  .app-header { gap:8px; padding:7px 10px; }
+  .brand-text span { display:none; }
+  .brand-fox { width:32px; height:32px; }
+  .brand-text strong { font-size:19px; }
+  .header-meta { gap:5px; }
+  .model-status { font-size:10px; }
+  .emma-temporary-toggle { font-size:10px; padding:6px; }
+  .main-content { padding:5px 7px max(6px,env(safe-area-inset-bottom)); gap:5px; }
+  .welcome-panel,.welcome-panel:not(.compact) { padding:12px; }
+  .welcome-panel h1 { font-size:18px; }
+  .chat-stream { padding:13px 10px; border-radius:14px; }
+  .message-row { gap:7px; margin-bottom:14px; }
+  .message-avatar { width:28px; height:28px; flex-basis:28px; border-radius:9px; }
+  .app-tools-panel { width:100%; max-height:58dvh; border-radius:15px; padding:16px; }
+  .tools-bar button { min-height:36px; padding:7px 10px; font-size:12px; }
+}
+@media(max-height:520px) {
+  .welcome-panel,.welcome-panel:not(.compact),.brand-text span { display:none; }
+  .app-header { padding-top:3px; padding-bottom:3px; }
+  .app-tools-panel { max-height:65dvh; }
+}
+
+/* Una base común también cubre controles que todavía no tengan una clase propia. */
+button,input::file-selector-button {
+ font:inherit; font-weight:600; color:#84432b; background:#fff2e8;
+ border:1px solid #f2c8ac; border-radius:12px; padding:9px 13px;
+ line-height:1.25; cursor:pointer; transition:background .15s,border-color .15s;
+}
+button:hover:not(:disabled),input::file-selector-button:hover{background:#ffe3cd;border-color:#e99b69}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cf6935;outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.55}
+input[type=file]{max-width:100%;min-width:0;font:inherit;color:#76462f}
+input::file-selector-button{margin-right:10px}
+.skill-form{display:grid;gap:12px;padding:16px;border:1px solid #efd5c2;border-radius:16px;background:#fffaf5;min-width:0}
+.skill-form label{display:grid;gap:5px;font-size:.9rem;font-weight:600}
+.skill-form input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #dfc8b8;border-radius:10px;padding:10px;background:white;color:#593923;font:inherit}
+.skill-form small{color:#876a58;line-height:1.45}
+.skill-form .skill-actions,.product-actions{display:flex;gap:7px;flex-wrap:wrap}
+.skill-form details summary{cursor:pointer;padding:9px 0}
+.demo-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:#fff0ce;border:1px solid #e6c98a;border-radius:12px;font-size:.86rem}
+.demo-banner button{padding:6px 10px}
+.emma-conversation-item{flex-wrap:wrap;gap:8px}
+@media(max-width:600px){button,input::file-selector-button{min-height:40px}.demo-banner{flex-wrap:wrap}.skill-form{padding:12px}}
+

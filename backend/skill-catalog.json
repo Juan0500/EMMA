@@ -1,0 +1,2168 @@
+[
+  {
+    "id": "tareas",
+    "title": "Organización",
+    "actions": [
+      {
+        "id": "crear_tarea",
+        "title": "Crear tarea",
+        "command": "Creá una tarea para {descripcion} {fecha} {hora}",
+        "fields": [
+          "descripcion",
+          "fecha",
+          "hora"
+        ],
+        "sample": {
+          "descripcion": "Estudiar para la exposición",
+          "fecha": "mañana",
+          "hora": "a las 18:00"
+        },
+        "group": "tareas",
+        "description": "Crear y gestionar tareas con fechas opcionales y confirmación de cambios. Acción: Crear tarea.",
+        "parameters": [
+          {
+            "name": "descripcion",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "fecha",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "hora",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Creá una tarea para Estudiar para la exposición mañana a las 18:00"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentExamples": [
+          "Quiero dejar anotado un pendiente",
+          "Necesito guardar un recordatorio"
+        ],
+        "intentKind": "create"
+      },
+      {
+        "id": "consultar_tareas",
+        "title": "Listar pendientes",
+        "command": "Mostrame mis tareas pendientes",
+        "fields": [],
+        "sample": {},
+        "group": "tareas",
+        "description": "Crear y gestionar tareas con fechas opcionales y confirmación de cambios. Acción: Listar pendientes.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame mis tareas pendientes"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentExamples": [
+          "Quiero ver mis pendientes"
+        ],
+        "intentKind": "read"
+      },
+      {
+        "id": "editar_tarea",
+        "title": "Corregir tarea",
+        "command": "Editá tarea #{id}: {descripcion}",
+        "fields": [
+          "id",
+          "descripcion"
+        ],
+        "sample": {
+          "id": "1",
+          "descripcion": "Repasar la exposición"
+        },
+        "group": "tareas",
+        "description": "Crear y gestionar tareas con fechas opcionales y confirmación de cambios. Acción: Corregir tarea.",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "descripcion",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Editá tarea #1: Repasar la exposición"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "edit",
+        "intentExamples": [
+          "Quiero arreglar los datos de una tarea"
+        ]
+      },
+      {
+        "id": "completar_tarea",
+        "title": "Completar tarea",
+        "command": "Completá la tarea {id}",
+        "fields": [
+          "id"
+        ],
+        "sample": {
+          "id": "1"
+        },
+        "group": "tareas",
+        "description": "Crear y gestionar tareas con fechas opcionales y confirmación de cambios. Acción: Completar tarea.",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Completá la tarea 1"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "complete",
+        "intentExamples": [
+          "Ya terminé esa tarea",
+          "Quiero dar por terminado un pendiente"
+        ]
+      },
+      {
+        "id": "consultar_tareas_completadas",
+        "title": "Listar completadas",
+        "command": "Mostrame mis tareas completadas",
+        "fields": [],
+        "sample": {},
+        "group": "tareas",
+        "description": "Crear y gestionar tareas con fechas opcionales y confirmación de cambios. Acción: Listar completadas.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame mis tareas completadas"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      },
+      {
+        "id": "tareas_periodo",
+        "title": "Consultar tareas por período",
+        "command": "Mostrame mis tareas de {periodo}",
+        "fields": [
+          "periodo"
+        ],
+        "sample": {
+          "periodo": "esta semana"
+        },
+        "group": "tareas",
+        "description": "Crear y gestionar tareas con fechas opcionales y confirmación de cambios. Acción: Consultar tareas por período.",
+        "parameters": [
+          {
+            "name": "periodo",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame mis tareas de esta semana"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      }
+    ],
+    "description": "Organizar pendientes personales, recordatorios, compromisos y tareas: crear, consultar, editar y completar. No son propuestas de funciones del software.",
+    "routingTerms": [
+      "tarea",
+      "tareas",
+      "pendiente",
+      "pendientes",
+      "recordatorio",
+      "recordatorios",
+      "agenda",
+      "compromiso"
+    ],
+    "sqlTables": [
+      "tareas"
+    ],
+    "sqlNotes": "Task storage: tareas has descripcion, fecha_limite and estado. There is NO hora or fecha column. Store the full local date AND time together in fecha_limite as YYYY-MM-DDTHH:MM:00, or use native crear_tarea with descripcion, fecha (YYYY-MM-DD) and hora (HH:MM). Relative dates use fechaActual. descripcion contains the activity itself; scheduling information belongs in fecha_limite."
+  },
+  {
+    "id": "finanzas",
+    "title": "Finanzas",
+    "actions": [
+      {
+        "id": "saldo_inicial",
+        "title": "Establecer saldo inicial",
+        "command": "Establecer saldo inicial {monto}",
+        "fields": [
+          "monto"
+        ],
+        "sample": {
+          "monto": "2000"
+        },
+        "group": "finanzas",
+        "description": "Registrar y corregir dinero en UYU, validar categorías y consultar saldos calculados en SQLite. Acción: Establecer saldo inicial.",
+        "parameters": [
+          {
+            "name": "monto",
+            "type": "decimal",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Establecer saldo inicial 2000"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "edit"
+      },
+      {
+        "id": "ingreso",
+        "title": "Registrar ingreso",
+        "command": "Cobré {monto} pesos por {descripcion}; categoría: {categoria}",
+        "fields": [
+          "monto",
+          "descripcion",
+          "categoria"
+        ],
+        "sample": {
+          "monto": "1200",
+          "descripcion": "trabajo",
+          "categoria": "Salario"
+        },
+        "group": "finanzas",
+        "description": "Registrar y corregir dinero en UYU, validar categorías y consultar saldos calculados en SQLite. Acción: Registrar ingreso.",
+        "parameters": [
+          {
+            "name": "monto",
+            "type": "decimal",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "descripcion",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "categoria",
+            "type": "string",
+            "required": true,
+            "maxLength": 40
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Cobré 1200 pesos por trabajo; categoría: Salario"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentExamples": [
+          "Quiero anotar plata que recibí"
+        ],
+        "intentKind": "create"
+      },
+      {
+        "id": "gasto",
+        "title": "Registrar gasto",
+        "command": "Gasté {monto} pesos en {descripcion}; categoría: {categoria}",
+        "fields": [
+          "monto",
+          "descripcion",
+          "categoria"
+        ],
+        "sample": {
+          "monto": "450",
+          "descripcion": "comida",
+          "categoria": "Alimentación"
+        },
+        "group": "finanzas",
+        "description": "Registrar y corregir dinero en UYU, validar categorías y consultar saldos calculados en SQLite. Acción: Registrar gasto.",
+        "parameters": [
+          {
+            "name": "monto",
+            "type": "decimal",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "descripcion",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "categoria",
+            "type": "string",
+            "required": true,
+            "maxLength": 40
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Gasté 450 pesos en comida; categoría: Alimentación"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentExamples": [
+          "Quiero apuntar lo que pagué"
+        ],
+        "intentKind": "create"
+      },
+      {
+        "id": "consultar_saldo",
+        "title": "Consultar saldo",
+        "command": "¿Cuál es mi saldo?",
+        "fields": [],
+        "sample": {},
+        "group": "finanzas",
+        "description": "Registrar y corregir dinero en UYU, validar categorías y consultar saldos calculados en SQLite. Acción: Consultar saldo.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "¿Cuál es mi saldo?"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      },
+      {
+        "id": "consultar_movimientos",
+        "title": "Ver movimientos",
+        "command": "Mostrame mis movimientos",
+        "fields": [],
+        "sample": {},
+        "group": "finanzas",
+        "description": "Registrar y corregir dinero en UYU, validar categorías y consultar saldos calculados en SQLite. Acción: Ver movimientos.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame mis movimientos"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      },
+      {
+        "id": "editar_movimiento",
+        "title": "Corregir movimiento",
+        "command": "Quiero corregir el movimiento #{id}",
+        "fields": [
+          "id"
+        ],
+        "sample": {
+          "id": "1"
+        },
+        "group": "finanzas",
+        "description": "Registrar y corregir dinero en UYU, validar categorías y consultar saldos calculados en SQLite. Acción: Corregir movimiento.",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Quiero corregir el movimiento #1"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "edit"
+      },
+      {
+        "id": "finanzas_periodo",
+        "title": "Consultar movimientos por período",
+        "command": "Mostrame mis movimientos de {periodo}",
+        "fields": [
+          "periodo"
+        ],
+        "sample": {
+          "periodo": "esta semana"
+        },
+        "group": "finanzas",
+        "description": "Registrar y corregir dinero en UYU, validar categorías y consultar saldos calculados en SQLite. Acción: Consultar movimientos por período.",
+        "parameters": [
+          {
+            "name": "periodo",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame mis movimientos de esta semana"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      }
+    ],
+    "description": "Registrar y corregir dinero en UYU, validar categorías y consultar saldos calculados en SQLite.",
+    "routingTerms": [
+      "dinero",
+      "plata",
+      "pesos",
+      "gasto",
+      "gastos",
+      "ingreso",
+      "ingresos",
+      "saldo",
+      "pague",
+      "cobre"
+    ],
+    "sqlTables": [
+      "movimientos",
+      "configuracion_finanzas",
+      "historial_correcciones_movimientos"
+    ],
+    "sqlNotes": "movimientos amounts are integer UYU cents. tipo ingreso/gasto, categoria text, descripcion text, fecha YYYY-MM-DD, operacion_id unique (can generate lower(hex(randomblob(16)))). configuracion_finanzas.id=1 holds saldo_inicial_centavos. Never disconnect a supermarket expense from its finalized purchase."
+  },
+  {
+    "id": "supermercado",
+    "title": "Supermercado",
+    "actions": [
+      {
+        "id": "compra_crear",
+        "title": "Crear lista",
+        "command": "Creá lista del supermercado de este mes",
+        "fields": [],
+        "sample": {},
+        "group": "supermercado",
+        "description": "Gestionar listas mensuales, cantidades y precios en BRL; convertir a UYU y registrar un único gasto al finalizar. Acción: Crear lista.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Creá lista del supermercado de este mes"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "create"
+      },
+      {
+        "id": "compra_agregar",
+        "title": "Agregar producto",
+        "command": "Agregá {cantidad} {unidad} {producto} a {precio} reales a la lista del supermercado",
+        "fields": [
+          "cantidad",
+          "unidad",
+          "producto",
+          "precio"
+        ],
+        "sample": {
+          "cantidad": "2",
+          "unidad": "un",
+          "producto": "leche",
+          "precio": "5.50"
+        },
+        "group": "supermercado",
+        "description": "Gestionar listas mensuales, cantidades y precios en BRL; convertir a UYU y registrar un único gasto al finalizar. Acción: Agregar producto.",
+        "parameters": [
+          {
+            "name": "cantidad",
+            "type": "decimal",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "required": true,
+            "maxLength": 300,
+            "enum": [
+              "un",
+              "kg",
+              "g",
+              "l",
+              "ml",
+              "paquete"
+            ]
+          },
+          {
+            "name": "producto",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "precio",
+            "type": "decimal",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Agregá 2 un leche a 5.50 reales a la lista del supermercado"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentExamples": [
+          "Quiero poner algo en la lista de compras"
+        ],
+        "intentKind": "create"
+      },
+      {
+        "id": "compra_cambio",
+        "title": "Establecer cotización",
+        "command": "Cambio del supermercado: {cotizacion}",
+        "fields": [
+          "cotizacion"
+        ],
+        "sample": {
+          "cotizacion": "8.25"
+        },
+        "group": "supermercado",
+        "description": "Gestionar listas mensuales, cantidades y precios en BRL; convertir a UYU y registrar un único gasto al finalizar. Acción: Establecer cotización.",
+        "parameters": [
+          {
+            "name": "cotizacion",
+            "type": "decimal",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Cambio del supermercado: 8.25"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "edit"
+      },
+      {
+        "id": "compra_editar",
+        "title": "Corregir producto",
+        "command": "Editá producto #{id}: nombre: {nombre}; cantidad: {cantidad}; unidad: {unidad}; precio: {precio}",
+        "fields": [
+          "id",
+          "nombre",
+          "cantidad",
+          "unidad",
+          "precio"
+        ],
+        "sample": {
+          "id": "1",
+          "nombre": "leche descremada",
+          "cantidad": "2",
+          "unidad": "un",
+          "precio": "6"
+        },
+        "group": "supermercado",
+        "description": "Gestionar listas mensuales, cantidades y precios en BRL; convertir a UYU y registrar un único gasto al finalizar. Acción: Corregir producto.",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "cantidad",
+            "type": "decimal",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "required": true,
+            "maxLength": 300,
+            "enum": [
+              "un",
+              "kg",
+              "g",
+              "l",
+              "ml",
+              "paquete"
+            ]
+          },
+          {
+            "name": "precio",
+            "type": "decimal",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Editá producto #1: nombre: leche descremada; cantidad: 2; unidad: un; precio: 6"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "edit"
+      },
+      {
+        "id": "compra_recoger",
+        "title": "Marcar recogido",
+        "command": "Ya agarré producto #{id}",
+        "fields": [
+          "id"
+        ],
+        "sample": {
+          "id": "1"
+        },
+        "group": "supermercado",
+        "description": "Gestionar listas mensuales, cantidades y precios en BRL; convertir a UYU y registrar un único gasto al finalizar. Acción: Marcar recogido.",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Ya agarré producto #1"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "complete"
+      },
+      {
+        "id": "compra_devolver",
+        "title": "Volver a pendientes",
+        "command": "Devolvé producto #{id}",
+        "fields": [
+          "id"
+        ],
+        "sample": {
+          "id": "1"
+        },
+        "group": "supermercado",
+        "description": "Gestionar listas mensuales, cantidades y precios en BRL; convertir a UYU y registrar un único gasto al finalizar. Acción: Volver a pendientes.",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Devolvé producto #1"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "edit"
+      },
+      {
+        "id": "compra_listar",
+        "title": "Consultar lista y total",
+        "command": "Mostrame la lista del supermercado",
+        "fields": [],
+        "sample": {},
+        "group": "supermercado",
+        "description": "Gestionar listas mensuales, cantidades y precios en BRL; convertir a UYU y registrar un único gasto al finalizar. Acción: Consultar lista y total.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame la lista del supermercado"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      },
+      {
+        "id": "compra_eliminar",
+        "title": "Eliminar producto",
+        "command": "Eliminá producto #{id} del supermercado",
+        "fields": [
+          "id"
+        ],
+        "sample": {
+          "id": "1"
+        },
+        "group": "supermercado",
+        "description": "Gestionar listas mensuales, cantidades y precios en BRL; convertir a UYU y registrar un único gasto al finalizar. Acción: Eliminar producto.",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Eliminá producto #1 del supermercado"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "delete"
+      },
+      {
+        "id": "compra_finalizar",
+        "title": "Finalizar compra",
+        "command": "Finalizar compra del supermercado",
+        "fields": [],
+        "sample": {},
+        "group": "supermercado",
+        "description": "Gestionar listas mensuales, cantidades y precios en BRL; convertir a UYU y registrar un único gasto al finalizar. Acción: Finalizar compra.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Finalizar compra del supermercado"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "complete"
+      }
+    ],
+    "description": "Gestionar listas mensuales, cantidades y precios en BRL; convertir a UYU y registrar un único gasto al finalizar.",
+    "routingTerms": [
+      "supermercado",
+      "carrito",
+      "compras",
+      "producto",
+      "productos",
+      "bolsa"
+    ],
+    "sqlTables": [
+      "supermercado_listas",
+      "supermercado_items"
+    ],
+    "sqlNotes": "supermercado_listas.periodo is YYYY-MM; items belong via lista_id. cantidad_mil uses thousandths, precio_brl_centavos uses BRL cents. Collected is recogido=1; archived is archivado_en non-null. Clearing a cart removes its items, not the list or other months. Queries may combine, select, filter or update any subset with SQL."
+  },
+  {
+    "id": "memoria",
+    "title": "Memoria personal",
+    "actions": [
+      {
+        "id": "memoria_guardar",
+        "title": "Enseñar recuerdo",
+        "command": "EMMA, recordá que {recuerdo}",
+        "fields": [
+          "recuerdo"
+        ],
+        "sample": {
+          "recuerdo": "mate es una bebida"
+        },
+        "group": "memoria",
+        "description": "Guardar, consultar y olvidar equivalencias personales en SQLite con confirmación. Acción: Enseñar recuerdo.",
+        "parameters": [
+          {
+            "name": "recuerdo",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "EMMA, recordá que mate es una bebida"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "create"
+      },
+      {
+        "id": "memoria_consultar",
+        "title": "Consultar recuerdo",
+        "command": "Qué recordás de {termino}",
+        "fields": [
+          "termino"
+        ],
+        "sample": {
+          "termino": "mate"
+        },
+        "group": "memoria",
+        "description": "Guardar, consultar y olvidar equivalencias personales en SQLite con confirmación. Acción: Consultar recuerdo.",
+        "parameters": [
+          {
+            "name": "termino",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Qué recordás de mate"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      },
+      {
+        "id": "memoria_olvidar",
+        "title": "Olvidar recuerdo",
+        "command": "Olvidá {termino}",
+        "fields": [
+          "termino"
+        ],
+        "sample": {
+          "termino": "mate"
+        },
+        "group": "memoria",
+        "description": "Guardar, consultar y olvidar equivalencias personales en SQLite con confirmación. Acción: Olvidar recuerdo.",
+        "parameters": [
+          {
+            "name": "termino",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Olvidá mate"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "delete"
+      }
+    ],
+    "description": "Guardar, consultar y olvidar equivalencias personales en SQLite con confirmación.",
+    "routingTerms": [
+      "definicion",
+      "significa",
+      "significado",
+      "recuerdo"
+    ],
+    "sqlTables": [
+      "memory_entries"
+    ],
+    "sqlNotes": "memory_entries holds termino, termino_normalizado (lowercase without accents), significado, categoria, origen=ensenanza, creado_ms and actualizado_ms (Unix milliseconds)."
+  },
+  {
+    "id": "perfil",
+    "title": "Perfil y rutina",
+    "actions": [
+      {
+        "id": "perfil_conocer",
+        "title": "Completar perfil",
+        "command": "/interfaz perfil",
+        "fields": [],
+        "sample": {},
+        "group": "perfil",
+        "description": "Completar el perfil, declarar bloques semanales y prioridades; planificar solo con disponibilidad confirmada. Acción: Completar perfil.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/interfaz perfil"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "control"
+      },
+      {
+        "id": "perfil_ver",
+        "title": "Consultar perfil",
+        "command": "Qué sabés de mí",
+        "fields": [],
+        "sample": {},
+        "group": "perfil",
+        "description": "Completar el perfil, declarar bloques semanales y prioridades; planificar solo con disponibilidad confirmada. Acción: Consultar perfil.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Qué sabés de mí"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "control"
+      },
+      {
+        "id": "rutina_ensenar",
+        "title": "Enseñar rutina",
+        "command": "/interfaz rutina",
+        "fields": [],
+        "sample": {},
+        "group": "perfil",
+        "description": "Completar el perfil, declarar bloques semanales y prioridades; planificar solo con disponibilidad confirmada. Acción: Enseñar rutina.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/interfaz rutina"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "control"
+      },
+      {
+        "id": "rutina_ver",
+        "title": "Consultar rutina",
+        "command": "Mostrame mi rutina semanal",
+        "fields": [],
+        "sample": {},
+        "group": "perfil",
+        "description": "Completar el perfil, declarar bloques semanales y prioridades; planificar solo con disponibilidad confirmada. Acción: Consultar rutina.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame mi rutina semanal"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "control"
+      },
+      {
+        "id": "rutina_plan",
+        "title": "Organizar semana",
+        "command": "Organizame la semana",
+        "fields": [],
+        "sample": {},
+        "group": "perfil",
+        "description": "Completar el perfil, declarar bloques semanales y prioridades; planificar solo con disponibilidad confirmada. Acción: Organizar semana.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Organizame la semana"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "control"
+      },
+      {
+        "id": "prioridades",
+        "title": "Registrar y revisar prioridades",
+        "command": "/interfaz prioridades",
+        "fields": [],
+        "sample": {},
+        "group": "perfil",
+        "description": "Completar el perfil, declarar bloques semanales y prioridades; planificar solo con disponibilidad confirmada. Acción: Registrar y revisar prioridades.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/interfaz prioridades"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "control"
+      }
+    ],
+    "description": "Completar el perfil, declarar bloques semanales y prioridades; planificar solo con disponibilidad confirmada.",
+    "routingTerms": [
+      "perfil",
+      "rutina",
+      "horarios",
+      "semana"
+    ],
+    "sqlTables": [
+      "emma_perfil",
+      "emma_rutina_semanal",
+      "emma_prioridades_personales"
+    ],
+    "sqlNotes": "emma_perfil.id=1; datos is JSON object with keys ocupacion, horarios, rutina, actividades, objetivos, intereses, preferencias (strings). Preserve existing keys with json_set. emma_rutina_semanal.id=1; datos is {\"bloques\":[{\"dia\":0,\"tipo\":\"estudio\",\"descripcion\":\"...\",\"inicio\":\"08:00\",\"fin\":\"10:00\"}]}; dia 0=Monday..6=Sunday; tipo trabajo/estudio/traslado/descanso/compromiso/libre. emma_prioridades_personales.id=1; datos is JSON ARRAY [{\"titulo\":\"...\",\"nivel\":\"alta\",\"completada\":false}], nivel alta/media/baja."
+  },
+  {
+    "id": "habilidades",
+    "title": "Habilidades futuras",
+    "actions": [
+      {
+        "id": "habilidad_crear",
+        "title": "Registrar idea",
+        "command": "Anotá nueva habilidad: {descripcion}",
+        "fields": [
+          "descripcion"
+        ],
+        "sample": {
+          "descripcion": "leer notificaciones importantes"
+        },
+        "group": "habilidades",
+        "description": "Registrar y revisar propuestas futuras; cambiar su estado no implementa capacidades nuevas. Acción: Registrar idea.",
+        "parameters": [
+          {
+            "name": "descripcion",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Anotá nueva habilidad: leer notificaciones importantes"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentExamples": [
+          "Tengo una idea de una función nueva para EMMA"
+        ],
+        "intentKind": "create"
+      },
+      {
+        "id": "habilidad_listar",
+        "title": "Listar ideas pendientes",
+        "command": "Listar habilidades pendientes",
+        "fields": [],
+        "sample": {},
+        "group": "habilidades",
+        "description": "Registrar y revisar propuestas futuras; cambiar su estado no implementa capacidades nuevas. Acción: Listar ideas pendientes.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Listar habilidades pendientes"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentExamples": [
+          "Quiero ver las funciones propuestas para desarrollar"
+        ],
+        "intentKind": "read"
+      },
+      {
+        "id": "habilidad_estado",
+        "title": "Marcar implementada",
+        "command": "Marcar habilidad #{id} como implementada",
+        "fields": [
+          "id"
+        ],
+        "sample": {
+          "id": "1"
+        },
+        "group": "habilidades",
+        "description": "Registrar y revisar propuestas futuras; cambiar su estado no implementa capacidades nuevas. Acción: Marcar implementada.",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Marcar habilidad #1 como implementada"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "complete"
+      },
+      {
+        "id": "habilidad_todas",
+        "title": "Ver todas las habilidades",
+        "command": "Qué habilidades tenés",
+        "fields": [],
+        "sample": {},
+        "group": "habilidades",
+        "description": "Registrar y revisar propuestas futuras; cambiar su estado no implementa capacidades nuevas. Acción: Ver todas las habilidades.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Qué habilidades tenés"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      }
+    ],
+    "description": "Propuestas de funciones nuevas para desarrollar en EMMA. No son pendientes, recordatorios ni compromisos personales.",
+    "routingTerms": [
+      "funcionalidad",
+      "funcionalidades",
+      "desarrollar",
+      "implementar",
+      "funciones nuevas"
+    ],
+    "sqlTables": [
+      "solicitudes_habilidades"
+    ]
+  },
+  {
+    "id": "aprendizaje",
+    "title": "Aprendizaje de expresiones",
+    "actions": [
+      {
+        "id": "alias_crear",
+        "title": "Enseñar expresión",
+        "command": "Aprendé que \"{frase}\" significa {objetivo}",
+        "fields": [
+          "frase",
+          "objetivo"
+        ],
+        "sample": {
+          "frase": "mi carrito",
+          "objetivo": "consultar supermercado"
+        },
+        "group": "aprendizaje",
+        "description": "Asociar expresiones generales a acciones existentes en SQLite, solo después de confirmar. No reentrena Qwen. Acción: Enseñar expresión.",
+        "parameters": [
+          {
+            "name": "frase",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "objetivo",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Aprendé que \"mi carrito\" significa consultar supermercado"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "create"
+      },
+      {
+        "id": "alias_usar",
+        "title": "Probar expresión aprendida",
+        "command": "{frase}",
+        "fields": [
+          "frase"
+        ],
+        "sample": {
+          "frase": "mi carrito"
+        },
+        "group": "aprendizaje",
+        "description": "Asociar expresiones generales a acciones existentes en SQLite, solo después de confirmar. No reentrena Qwen. Acción: Probar expresión aprendida.",
+        "parameters": [
+          {
+            "name": "frase",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "mi carrito"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      }
+    ],
+    "description": "Asociar expresiones generales a acciones existentes en SQLite, solo después de confirmar. No reentrena Qwen.",
+    "routingTerms": [],
+    "sqlTables": [
+      "emma_skill_aliases",
+      "emma_guia_frases",
+      "emma_alias_acciones",
+      "emma_studio_frases",
+      "emma_v5_aliases",
+      "emma_sinonimos_intencion",
+      "emma_sinonimos_lectura"
+    ],
+    "sqlNotes": "emma_skill_aliases maps skill + normalized phrase to a catalog action id. Store only general expressions after the user agrees; no names, dates, amounts or record IDs as general aliases."
+  },
+  {
+    "id": "modulos",
+    "title": "Módulos y registros",
+    "actions": [
+      {
+        "id": "modulo_crear",
+        "title": "Crear módulo",
+        "command": "Creá un módulo para registrar {nombre}",
+        "fields": [
+          "nombre"
+        ],
+        "sample": {
+          "nombre": "libros"
+        },
+        "group": "modulos",
+        "description": "Crear módulos declarativos y gestionar sus registros; el editor visual propone esquemas que requieren confirmación. Acción: Crear módulo.",
+        "parameters": [
+          {
+            "name": "nombre",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Creá un módulo para registrar libros"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "create"
+      },
+      {
+        "id": "modulo_listar",
+        "title": "Ver módulos",
+        "command": "Mostrame mis módulos",
+        "fields": [],
+        "sample": {},
+        "group": "modulos",
+        "description": "Crear módulos declarativos y gestionar sus registros; el editor visual propone esquemas que requieren confirmación. Acción: Ver módulos.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame mis módulos"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      },
+      {
+        "id": "modulo_agregar",
+        "title": "Agregar registro",
+        "command": "Agregá un registro al módulo {modulo}",
+        "fields": [
+          "modulo"
+        ],
+        "sample": {
+          "modulo": "Libros"
+        },
+        "group": "modulos",
+        "description": "Crear módulos declarativos y gestionar sus registros; el editor visual propone esquemas que requieren confirmación. Acción: Agregar registro.",
+        "parameters": [
+          {
+            "name": "modulo",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Agregá un registro al módulo Libros"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "create"
+      },
+      {
+        "id": "modulo_consultar",
+        "title": "Consultar registros",
+        "command": "Mostrame registros del módulo {modulo}",
+        "fields": [
+          "modulo"
+        ],
+        "sample": {
+          "modulo": "Libros"
+        },
+        "group": "modulos",
+        "description": "Crear módulos declarativos y gestionar sus registros; el editor visual propone esquemas que requieren confirmación. Acción: Consultar registros.",
+        "parameters": [
+          {
+            "name": "modulo",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame registros del módulo Libros"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      },
+      {
+        "id": "modulo_editar",
+        "title": "Editar registro",
+        "command": "Editar registro #{id} del módulo {modulo}",
+        "fields": [
+          "id",
+          "modulo"
+        ],
+        "sample": {
+          "id": "1",
+          "modulo": "Libros"
+        },
+        "group": "modulos",
+        "description": "Crear módulos declarativos y gestionar sus registros; el editor visual propone esquemas que requieren confirmación. Acción: Editar registro.",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "modulo",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Editar registro #1 del módulo Libros"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "edit"
+      },
+      {
+        "id": "modulo_archivar",
+        "title": "Archivar registro",
+        "command": "Archivá registro #{id} del módulo {modulo}",
+        "fields": [
+          "id",
+          "modulo"
+        ],
+        "sample": {
+          "id": "1",
+          "modulo": "Libros"
+        },
+        "group": "modulos",
+        "description": "Crear módulos declarativos y gestionar sus registros; el editor visual propone esquemas que requieren confirmación. Acción: Archivar registro.",
+        "parameters": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "modulo",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Archivá registro #1 del módulo Libros"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "delete"
+      },
+      {
+        "id": "diagrama",
+        "title": "Abrir editor visual",
+        "command": "Abrir editor visual",
+        "fields": [],
+        "sample": {},
+        "group": "modulos",
+        "description": "Crear módulos declarativos y gestionar sus registros; el editor visual propone esquemas que requieren confirmación. Acción: Abrir editor visual.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Abrir editor visual"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "control"
+      }
+    ],
+    "description": "Crear módulos declarativos y gestionar sus registros; el editor visual propone esquemas que requieren confirmación.",
+    "routingTerms": [
+      "modulo",
+      "modulos",
+      "registro",
+      "registros"
+    ],
+    "sqlTables": [
+      "emma_studio_modulos",
+      "emma_studio_registros",
+      "emma_v5_diagramas"
+    ],
+    "sqlNotes": "emma_studio_modulos.campos_json is JSON ARRAY [{\"key\":\"titulo\",\"nombre\":\"Título\",\"tipo\":\"texto\",\"obligatorio\":true}]. tipo texto/numero/fecha/si_no; keys lowercase ascii snake_case. emma_studio_registros.datos_json is an object whose keys match that module campos_json. Preserve existing records and fields unless explicitly asked to remove them."
+  },
+  {
+    "id": "musica",
+    "title": "Música",
+    "actions": [
+      {
+        "id": "playlist_guardar",
+        "title": "Guardar playlist",
+        "command": "Guardá playlist {nombre}: {url}",
+        "fields": [
+          "nombre",
+          "url"
+        ],
+        "sample": {
+          "nombre": "Estudio",
+          "url": "https://www.youtube.com/playlist?list=EJEMPLO"
+        },
+        "group": "musica",
+        "description": "Guardar enlaces de playlists e importar audio propio en el navegador. La reproducción requiere una acción del usuario. Acción: Guardar playlist.",
+        "parameters": [
+          {
+            "name": "nombre",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Guardá playlist Estudio: https://www.youtube.com/playlist?list=EJEMPLO"
+        ],
+        "external": true,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "create"
+      },
+      {
+        "id": "playlist_listar",
+        "title": "Consultar y reproducir música",
+        "command": "Mostrame mis playlists",
+        "fields": [],
+        "sample": {},
+        "group": "musica",
+        "description": "Guardar enlaces de playlists e importar audio propio en el navegador. La reproducción requiere una acción del usuario. Acción: Consultar y reproducir música.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame mis playlists"
+        ],
+        "external": true,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentExamples": [
+          "Quiero ver mi música guardada"
+        ],
+        "intentKind": "read"
+      },
+      {
+        "id": "audio_importar",
+        "title": "Importar audio propio",
+        "command": "Guardar música del teléfono",
+        "fields": [],
+        "sample": {},
+        "group": "musica",
+        "description": "Guardar enlaces de playlists e importar audio propio en el navegador. La reproducción requiere una acción del usuario. Acción: Importar audio propio.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Guardar música del teléfono"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_indexeddb",
+        "availability": "Implementada",
+        "intentKind": "control"
+      }
+    ],
+    "description": "Guardar enlaces de playlists e importar audio propio en el navegador. La reproducción requiere una acción del usuario.",
+    "routingTerms": [
+      "musica",
+      "playlist",
+      "playlists",
+      "cancion",
+      "canciones"
+    ],
+    "sqlTables": [
+      "emma_v5_musica"
+    ],
+    "sqlNotes": "emma_v5_musica stores playlists: text id, nombre and HTTPS url. Actual local audio files are accessed via native UI/tools, not through SQL."
+  },
+  {
+    "id": "lugares",
+    "title": "Lugares y contextos",
+    "actions": [
+      {
+        "id": "lugar_crear",
+        "title": "Guardar lugar",
+        "command": "Configurá lugar: {nombre}; mensaje: {mensaje}",
+        "fields": [
+          "nombre",
+          "mensaje"
+        ],
+        "sample": {
+          "nombre": "Trabajo",
+          "mensaje": "Bienvenido al trabajo"
+        },
+        "group": "lugares",
+        "description": "Registrar lugares y reglas; avisar llegadas manualmente. Sin GPS automático. Acción: Guardar lugar.",
+        "parameters": [
+          {
+            "name": "nombre",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "mensaje",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Configurá lugar: Trabajo; mensaje: Bienvenido al trabajo"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "create"
+      },
+      {
+        "id": "lugar_regla",
+        "title": "Configurar acción de llegada",
+        "command": "Cuando llegue a {lugar}, sugerime {accion}",
+        "fields": [
+          "lugar",
+          "accion"
+        ],
+        "sample": {
+          "lugar": "trabajo",
+          "accion": "música"
+        },
+        "group": "lugares",
+        "description": "Registrar lugares y reglas; avisar llegadas manualmente. Sin GPS automático. Acción: Configurar acción de llegada.",
+        "parameters": [
+          {
+            "name": "lugar",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          },
+          {
+            "name": "accion",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Cuando llegue a trabajo, sugerime música"
+        ],
+        "external": false,
+        "confirmation": true,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "create"
+      },
+      {
+        "id": "lugar_llegar",
+        "title": "Avisar llegada",
+        "command": "Llegué a {lugar}",
+        "fields": [
+          "lugar"
+        ],
+        "sample": {
+          "lugar": "trabajo"
+        },
+        "group": "lugares",
+        "description": "Registrar lugares y reglas; avisar llegadas manualmente. Sin GPS automático. Acción: Avisar llegada.",
+        "parameters": [
+          {
+            "name": "lugar",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Llegué a trabajo"
+        ],
+        "external": true,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "complete"
+      },
+      {
+        "id": "lugar_reglas",
+        "title": "Consultar reglas",
+        "command": "Qué acciones tengo en {lugar}",
+        "fields": [
+          "lugar"
+        ],
+        "sample": {
+          "lugar": "trabajo"
+        },
+        "group": "lugares",
+        "description": "Registrar lugares y reglas; avisar llegadas manualmente. Sin GPS automático. Acción: Consultar reglas.",
+        "parameters": [
+          {
+            "name": "lugar",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Qué acciones tengo en trabajo"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      },
+      {
+        "id": "lugar_listar",
+        "title": "Consultar lugares",
+        "command": "Mostrame mis lugares",
+        "fields": [],
+        "sample": {},
+        "group": "lugares",
+        "description": "Registrar lugares y reglas; avisar llegadas manualmente. Sin GPS automático. Acción: Consultar lugares.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "Mostrame mis lugares"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "read"
+      }
+    ],
+    "description": "Registrar lugares y reglas; avisar llegadas manualmente. Sin GPS automático.",
+    "routingTerms": [
+      "lugar",
+      "lugares",
+      "llegue"
+    ],
+    "sqlTables": [
+      "emma_studio_lugares",
+      "emma_v5_contextos"
+    ]
+  },
+  {
+    "id": "conversacion",
+    "title": "Qwen local",
+    "actions": [
+      {
+        "id": "qwen_pregunta",
+        "title": "Conversar con Qwen",
+        "command": "{pregunta}",
+        "fields": [
+          "pregunta"
+        ],
+        "sample": {
+          "pregunta": "¿Por qué el cielo es azul?"
+        },
+        "group": "conversacion",
+        "description": "Responder preguntas con Qwen local sin ejecutar acciones ni inventar registros. Acción: Conversar con Qwen.",
+        "parameters": [
+          {
+            "name": "pregunta",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "¿Por qué el cielo es azul?",
+          "Explicame qué es SQLite"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Requiere Ollama y Qwen locales",
+        "intentKind": "control"
+      }
+    ],
+    "description": "Responder preguntas con Qwen local sin ejecutar acciones ni inventar registros.",
+    "routingTerms": [],
+    "sqlTables": []
+  },
+  {
+    "id": "documentos",
+    "title": "Documentos locales",
+    "actions": [
+      {
+        "id": "documentos_panel",
+        "title": "Subir y listar documentos",
+        "command": "/interfaz documentos",
+        "fields": [],
+        "sample": {},
+        "group": "documentos",
+        "description": "Consultar archivos mediante AnythingLLM local. Integración desactivada en demostración para proteger el índice personal. Acción: Subir y listar documentos.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/interfaz documentos"
+        ],
+        "external": true,
+        "confirmation": false,
+        "demoPolicy": "disabled_external",
+        "availability": "Requiere AnythingLLM configurado; fuera de demostración",
+        "intentKind": "control"
+      },
+      {
+        "id": "documentos_preguntar",
+        "title": "Consultar documentos",
+        "command": "/documentos {pregunta}",
+        "fields": [
+          "pregunta"
+        ],
+        "sample": {
+          "pregunta": "Resumí el documento que cargué"
+        },
+        "group": "documentos",
+        "description": "Consultar archivos mediante AnythingLLM local. Integración desactivada en demostración para proteger el índice personal. Acción: Consultar documentos.",
+        "parameters": [
+          {
+            "name": "pregunta",
+            "type": "string",
+            "required": true,
+            "maxLength": 300
+          }
+        ],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/documentos Resumí el documento que cargué"
+        ],
+        "external": true,
+        "confirmation": false,
+        "demoPolicy": "disabled_external",
+        "availability": "Requiere AnythingLLM configurado; fuera de demostración",
+        "intentKind": "control"
+      }
+    ],
+    "description": "Consultar archivos mediante AnythingLLM local. Integración desactivada en demostración para proteger el índice personal.",
+    "routingTerms": [
+      "documento",
+      "documentos",
+      "pdf",
+      "archivo"
+    ],
+    "sqlTables": []
+  },
+  {
+    "id": "voz",
+    "title": "Voz",
+    "actions": [
+      {
+        "id": "voz_dictar",
+        "title": "Dictar al micrófono",
+        "command": "/interfaz microfono",
+        "fields": [],
+        "sample": {},
+        "group": "voz",
+        "description": "Transcribir con Whisper y escuchar mediante Piper locales, sujetos al micrófono y motores disponibles. Acción: Dictar al micrófono.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/interfaz microfono"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Requiere motor local y permisos de micrófono/audio",
+        "intentKind": "control"
+      },
+      {
+        "id": "voz_escuchar",
+        "title": "Escuchar respuesta",
+        "command": "/interfaz escuchar",
+        "fields": [],
+        "sample": {},
+        "group": "voz",
+        "description": "Transcribir con Whisper y escuchar mediante Piper locales, sujetos al micrófono y motores disponibles. Acción: Escuchar respuesta.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/interfaz escuchar"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Requiere motor local y permisos de micrófono/audio",
+        "intentKind": "control"
+      },
+      {
+        "id": "voz_configurar",
+        "title": "Configurar y probar voz",
+        "command": "/interfaz configuracion",
+        "fields": [],
+        "sample": {},
+        "group": "voz",
+        "description": "Transcribir con Whisper y escuchar mediante Piper locales, sujetos al micrófono y motores disponibles. Acción: Configurar y probar voz.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/interfaz configuracion"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Requiere motor local y permisos de micrófono/audio",
+        "intentKind": "control"
+      }
+    ],
+    "description": "Transcribir con Whisper y escuchar mediante Piper locales, sujetos al micrófono y motores disponibles.",
+    "routingTerms": [
+      "voz",
+      "dictar",
+      "microfono",
+      "audio"
+    ],
+    "sqlTables": [
+      "emma_memoria_audio_config",
+      "emma_memoria_audio_frases"
+    ]
+  },
+  {
+    "id": "interfaz",
+    "title": "Configuración e historial",
+    "actions": [
+      {
+        "id": "configuracion",
+        "title": "Ajustes, avatar y preferencias",
+        "command": "/interfaz configuracion",
+        "fields": [],
+        "sample": {},
+        "group": "interfaz",
+        "description": "Revisar preferencias, foto, historial y chat temporal. El chat temporal normal no vuelve temporales las operaciones confirmadas. Acción: Ajustes, avatar y preferencias.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/interfaz configuracion"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "control"
+      },
+      {
+        "id": "historial",
+        "title": "Consultar historial",
+        "command": "/interfaz historial",
+        "fields": [],
+        "sample": {},
+        "group": "interfaz",
+        "description": "Revisar preferencias, foto, historial y chat temporal. El chat temporal normal no vuelve temporales las operaciones confirmadas. Acción: Consultar historial.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/interfaz historial"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "control"
+      },
+      {
+        "id": "chat_temporal",
+        "title": "Activar chat temporal",
+        "command": "/interfaz temporal",
+        "fields": [],
+        "sample": {},
+        "group": "interfaz",
+        "description": "Revisar preferencias, foto, historial y chat temporal. El chat temporal normal no vuelve temporales las operaciones confirmadas. Acción: Activar chat temporal.",
+        "parameters": [],
+        "validations": [
+          "Solo parámetros declarados; texto máximo 300 caracteres; sin saltos de línea.",
+          "Se mantienen las validaciones del servicio y sus confirmaciones."
+        ],
+        "examples": [
+          "/interfaz temporal"
+        ],
+        "external": false,
+        "confirmation": false,
+        "demoPolicy": "isolated_sqlite_or_local_ui",
+        "availability": "Implementada",
+        "intentKind": "control"
+      }
+    ],
+    "description": "Revisar preferencias, foto, historial y chat temporal. El chat temporal normal no vuelve temporales las operaciones confirmadas.",
+    "routingTerms": [],
+    "sqlTables": [
+      "chat_messages"
+    ]
+  }
+]

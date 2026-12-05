@@ -1,0 +1,27 @@
+.emma-chat-learn {display:grid;gap:12px;margin:12px 0;padding:16px;border:1px solid #d8d1c7;border-radius:16px;background:#fffdfa;color:#302b29;max-width:720px;width:100%;box-sizing:border-box}
+.emma-chat-learn * {box-sizing:border-box}
+.emma-chat-learn-title {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.emma-chat-learn-title span,.emma-chat-learn small {font-size:12px;color:#665b56}
+.emma-chat-learn p {margin:0;font-size:13px;line-height:1.5}
+.emma-chat-learn-tabs {display:flex;gap:6px;flex-wrap:wrap}
+.emma-chat-learn button {border:1px solid #ab7c61;background:#a75b36;color:white;border-radius:9px;padding:8px 11px;cursor:pointer;font:inherit;font-size:13px}
+.emma-chat-learn button:disabled {opacity:.55;cursor:wait}
+.emma-chat-learn .emma-chat-learn-secondary,.emma-chat-learn-tabs button {background:#fff5ed;color:#70412a}
+.emma-chat-learn-tabs button.active {background:#a75b36;color:white}
+.emma-chat-learn label {display:grid;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.emma-chat-learn input:not([type=checkbox]),.emma-chat-learn textarea,.emma-chat-learn select {width:100%;min-width:0;padding:9px;border:1px solid #c9bbae;border-radius:8px;font:inherit;background:white;color:#282523}
+.emma-chat-learn-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.emma-chat-learn fieldset {border:1px solid #ddd0c3;border-radius:10px;padding:8px;margin:0}
+.emma-chat-learn legend {font-size:13px;font-weight:600}
+.emma-chat-learn-days {display:flex;gap:8px;flex-wrap:wrap}
+.emma-chat-learn-days label {display:flex;align-items:center;gap:3px;font-size:12px}
+.emma-chat-learn-question {display:grid;gap:5px}
+.emma-chat-learn-list {display:grid;gap:8px;max-height:290px;overflow:auto}
+.emma-chat-learn-list article {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:8px;border:1px solid #e7dbd1;border-radius:10px}
+.emma-chat-learn-list article span {display:grid;gap:3px;flex:1;min-width:110px}
+.emma-chat-learn-list article small {display:block}
+.emma-chat-learn-list article button {padding:6px 9px;background:#f2eae2;color:#694a36}
+.emma-chat-learn-error {color:#9b2626!important;font-weight:600}
+.emma-chat-learn-ok {color:#236a47!important;font-weight:600}
+@media(max-width:560px){.emma-chat-learn{padding:11px}.emma-chat-learn-fields{grid-template-columns:1fr}}
+.emma-chat-learn-legacy {display:grid;gap:7px;padding:9px;border:1px solid #e7d4c3;border-radius:10px;background:#fffbf5}

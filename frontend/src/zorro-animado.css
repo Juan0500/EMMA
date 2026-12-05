@@ -1,0 +1,13 @@
+.emma-zorro-v21{position:relative;display:block;user-select:none;isolation:isolate;pointer-events:none;}
+.emma-zorro-v21.bienvenida{width:100%;height:100%;max-height:210px;}
+.emma-zorro-v21.flotante{position:fixed;z-index:9;transition:width .2s,height .2s;}
+.emma-zorro-tocar{display:block;background:transparent;border:0;padding:0;cursor:grab;width:100%;height:100%;pointer-events:auto;touch-action:none;user-select:none;}
+.emma-zorro-tocar:active{cursor:grabbing;}
+.emma-zorro-tocar video,.emma-zorro-tocar img{display:block;width:100%;height:100%;object-fit:contain;background:transparent;pointer-events:none;filter:drop-shadow(0 5px 8px rgba(68,41,23,.2));}
+.emma-zorro-v21-ajuste{position:absolute;right:-5px;bottom:1px;z-index:2;display:flex;align-items:flex-end;gap:5px;pointer-events:auto;}
+.emma-zorro-v21-ajuste button{border:1px solid #d9aa8b;border-radius:9px;padding:2px 6px;background:#fff7ee;color:#593d2f;cursor:pointer;}
+.emma-zorro-v21-ajuste label{display:flex;gap:5px;align-items:center;padding:5px;background:#fff8f1;border:1px solid #d9aa8b;border-radius:9px;box-shadow:0 4px 8px #54332222;font-size:11px;color:#49382e;}
+.emma-zorro-v21-ajuste input{width:90px;}
+.hero-fox:has(.emma-zorro-v21){overflow:visible;pointer-events:auto;}
+@media(max-width:650px){.emma-zorro-v21.bienvenida{max-height:136px}.emma-zorro-v21-ajuste label input{width:65px}}
+@media(prefers-reduced-motion:reduce){.emma-zorro-v21.flotante{transition:none!important;}}

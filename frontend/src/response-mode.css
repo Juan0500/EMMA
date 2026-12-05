@@ -1,0 +1,17 @@
+/* Sprint 7: selector independiente para conservar los estilos de EMMA. */
+.emma-response-setting select {
+  min-width: 116px;
+  padding: 9px 10px;
+  border: 1px solid #efcbb1;
+  background: #fffaf6;
+  color: #5b3a2e;
+  border-radius: 11px;
+  font: inherit;
+}
+.emma-response-setting select:focus-visible {
+  outline: 3px solid #d86f46;
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .emma-response-setting { flex-wrap: wrap; gap: 10px; }
+}
